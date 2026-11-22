@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موجودی انبار | پن استور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-title="موجودی انبار" data-admin-subtitle="کنترل موجودی، رزروها و کالاهای کم‌موجود">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" data-admin-topbar></header>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h2>کنترل موجودی</h2>
+            <p>موجودی قابل فروش = موجودی انبار منهای تعداد رزروشده برای سفارش‌های در انتظار پرداخت.</p>
+          </div>
+          <div class="admin-page-head__actions">
+            <a class="btn btn--outline btn--sm" href="/admin/products.html">مدیریت محصولات</a>
+          </div>
+        </div>
+
+        <div class="inventory-summary" id="inventory-summary">
+          <div class="inventory-summary__item"><strong>—</strong><span>در حال بارگذاری…</span></div>
+          <div class="inventory-summary__item"><strong>—</strong><span>در حال بارگذاری…</span></div>
+          <div class="inventory-summary__item"><strong>—</strong><span>در حال بارگذاری…</span></div>
+          <div class="inventory-summary__item"><strong>—</strong><span>در حال بارگذاری…</span></div>
+        </div>
+
+        <section class="admin-card">
+          <div class="filter-bar">
+            <div class="field">
+              <label class="field__label" for="f-q">جستجوی محصول</label>
+              <input class="input" id="f-q" type="search" placeholder="نام محصول یا دسته‌بندی…">
+            </div>
+            <div class="field" style="max-width:220px">
+              <label class="field__label" for="f-view">نمایش</label>
+              <select class="select" id="f-view">
+                <option value="all">همه محصولات</option>
+                <option value="low">موجودی کم (۵ یا کمتر)</option>
+                <option value="out">ناموجود</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>محصول</th>
+                  <th>دسته‌بندی</th>
+                  <th>موجودی انبار</th>
+                  <th>رزروشده</th>
+                  <th>قابل فروش</th>
+                  <th>وضعیت</th>
+                  <th>به‌روزرسانی موجودی</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table">
+                <tr><td colspan="7"><div class="skeleton" style="height:120px"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/pages/admin-inventory.js"></script>
+</body>
+</html>

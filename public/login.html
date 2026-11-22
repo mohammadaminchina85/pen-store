@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود به حساب | پن استور</title>
+  <meta name="description" content="ورود به حساب کاربری پن استور برای پیگیری سفارش‌ها و تکمیل خرید.">
+  <meta name="theme-color" content="#0b1424">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <div class="auth">
+      <div class="auth__visual">
+        <img src="/assets/images/banners/cozy-desk.webp" alt="میز تحریر روشن با دفتر و خودکار" width="900" height="1100">
+        <div class="auth__visual-body">
+          <div class="auth__quote">“</div>
+          <h2>هر قلم، شروع یک صفحه تازه است.</h2>
+          <p>با ورود به حساب پن استور، سفارش‌های خود را پیگیری کنید، سبد خریدتان را در همه دستگاه‌ها داشته باشید و از پیشنهادهای ویژه باخبر شوید.</p>
+          <span class="auth__badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            حساب امن با رمز عبور هش‌شده
+          </span>
+        </div>
+      </div>
+
+      <div class="auth__panel">
+        <div class="auth__form">
+          <div class="auth__head">
+            <span class="eyebrow">خوش آمدید</span>
+            <h1>ورود به حساب</h1>
+            <p>برای ادامه، ایمیل یا شماره موبایل و رمز عبور خود را وارد کنید.</p>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="form-error" id="login-error" role="alert"></div>
+            <div class="field">
+              <label class="field__label" for="identifier">ایمیل یا شماره موبایل</label>
+              <div class="input-group">
+                <input class="input" id="identifier" name="identifier" type="text" autocomplete="username" placeholder="demo@penstore.ir یا ۰۹۱۲…" required>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="password">رمز عبور</label>
+              <div class="input-group">
+                <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <label class="checkbox"><input type="checkbox" checked> <span>مرا به خاطر بسپار</span></label>
+            </div>
+            <button class="btn btn--brass btn--lg btn--block" type="submit" id="login-submit">ورود به حساب</button>
+          </form>
+
+          <div class="demo-box">
+            <strong>حساب‌های نمونه برای ارائه دانشگاهی</strong>
+            مشتری: <code>demo@penstore.ir</code> / <code>Demo@1234</code><br>
+            مدیر: <code>admin@penstore.ir</code> / <code>Admin@1234</code>
+          </div>
+
+          <div class="auth__divider">یا</div>
+          <p class="auth__foot">حساب ندارید؟ <a href="/register.html">ثبت‌نام کنید</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/pages/auth.js"></script>
+</body>
+</html>

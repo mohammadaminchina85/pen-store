@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تکمیل خرید | پن استور</title>
+  <meta name="description" content="ثبت اطلاعات گیرنده، انتخاب آدرس و پرداخت آزمایشی سفارش در پن استور.">
+  <meta name="theme-color" content="#0b1424">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="/">خانه</a>
+          <span aria-hidden="true">/</span>
+          <a href="/cart.html">سبد خرید</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">تکمیل خرید</span>
+        </nav>
+        <h1>تکمیل خرید</h1>
+        <p>اطلاعات گیرنده و آدرس تحویل را وارد کنید. مبلغ نهایی و هزینه ارسال در سرور محاسبه می‌شود.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="checkout-layout" id="checkout-layout">
+        <div>
+          <div class="checkout-login-note" id="login-note" hidden>
+            برای ثبت سفارش باید وارد حساب کاربری خود شوید.
+          </div>
+
+          <form id="checkout-form" novalidate>
+            <div class="form-error" id="checkout-error" role="alert"></div>
+
+            <section class="checkout-section">
+              <div class="checkout-section__head">
+                <span class="checkout-section__num">۱</span>
+                <h2>اطلاعات گیرنده</h2>
+              </div>
+              <div class="checkout-section__body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field__label" for="recipientName">نام و نام خانوادگی گیرنده <span class="req">*</span></label>
+                    <input class="input" id="recipientName" name="recipientName" type="text" autocomplete="name" maxlength="100" required>
+                    <span class="field-error" data-error-for="recipientName"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="phone">شماره موبایل <span class="req">*</span></label>
+                    <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="۰۹xxxxxxxxx" required>
+                    <span class="field-error" data-error-for="phone"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label class="field__label" for="email">ایمیل (برای اطلاع‌رسانی سفارش) <span class="req">*</span></label>
+                    <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
+                    <span class="field-error" data-error-for="email"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="checkout-section">
+              <div class="checkout-section__head">
+                <span class="checkout-section__num">۲</span>
+                <h2>آدرس تحویل</h2>
+              </div>
+              <div class="checkout-section__body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field__label" for="province">استان <span class="req">*</span></label>
+                    <select class="select" id="province" name="province" required>
+                      <option value="">انتخاب استان…</option>
+                    </select>
+                    <span class="field-error" data-error-for="province"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="city">شهر <span class="req">*</span></label>
+                    <input class="input" id="city" name="city" type="text" autocomplete="address-level2" maxlength="50" required>
+                    <span class="field-error" data-error-for="city"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label class="field__label" for="address">نشانی کامل پستی <span class="req">*</span></label>
+                    <textarea class="textarea" id="address" name="address" maxlength="500" autocomplete="street-address" required placeholder="خیابان، کوچه، پلاک، واحد…"></textarea>
+                    <span class="field-error" data-error-for="address"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="postalCode">کد پستی <span class="req">*</span></label>
+                    <input class="input" id="postalCode" name="postalCode" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" placeholder="۱۰ رقم" required>
+                    <span class="field-error" data-error-for="postalCode"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="description">توضیحات سفارش <span class="muted" style="font-weight:400">(اختیاری)</span></label>
+                    <input class="input" id="description" name="description" type="text" maxlength="500" placeholder="مثلاً: قبل از ارسال تماس بگیرید">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="checkout-section">
+              <div class="checkout-section__head">
+                <span class="checkout-section__num">۳</span>
+                <h2>روش پرداخت</h2>
+              </div>
+              <div class="checkout-section__body">
+                <label class="checkbox" style="align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px">
+                  <input type="radio" name="paymentMethod" value="sandbox" checked>
+                  <span style="display:flex;align-items:center;gap:10px;width:100%">
+                    <span style="width:38px;height:38px;border-radius:9px;background:var(--cream);display:grid;place-items:center;color:var(--brass-dark);flex:none">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
+                    </span>
+                    <span style="flex:1">
+                      <strong style="display:block;font-size:12.5px">درگاه پرداخت آزمایشی پن استور</strong>
+                      <span style="font-size:10.5px;color:var(--muted)">شبیه‌سازی مستقل پرداخت؛ بدون دریافت اطلاعات کارت بانکی</span>
+                    </span>
+                    <span class="badge badge--brass">آزمایشی</span>
+                  </span>
+                </label>
+                <div class="checkout-trust">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                  اطلاعات کارت بانکی شما دریافت یا ذخیره نمی‌شود.
+                </div>
+              </div>
+            </section>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+              <button class="btn btn--brass btn--lg" type="submit" id="submit-order" style="flex:1;min-width:220px">
+                ثبت سفارش و انتقال به پرداخت
+                <span aria-hidden="true">←</span>
+              </button>
+              <a class="btn btn--ghost btn--lg" href="/cart.html">بازگشت به سبد</a>
+            </div>
+            <p style="font-size:10.5px;color:var(--muted);line-height:2">
+              با ثبت سفارش، موجودی محصولات برای شما رزرو می‌شود و تا تکمیل پرداخت نزد دیگران قابل خرید نیست.
+              در صورت لغو یا ناموفق بودن پرداخت، رزرو آزاد خواهد شد.
+            </p>
+          </form>
+        </div>
+
+        <aside class="order-summary">
+          <div class="cart-card">
+            <div class="cart-card__head">
+              <span>خلاصه سفارش</span>
+              <a class="btn-link" href="/cart.html" style="font-size:10.5px">ویرایش سبد</a>
+            </div>
+            <div style="padding:18px">
+              <div class="order-summary__items" id="summary-items">
+                <div class="skeleton" style="height:46px;margin-bottom:10px"></div>
+                <div class="skeleton" style="height:46px"></div>
+              </div>
+              <div id="summary-totals">
+                <div class="skeleton" style="height:18px;margin-bottom:8px"></div>
+                <div class="skeleton" style="height:18px;margin-bottom:8px"></div>
+                <div class="skeleton" style="height:26px;margin-top:12px"></div>
+              </div>
+              <div class="checkout-trust">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                تراکنش در درگاه آزمایشی، بدون داده کارت
+              </div>
+              <p class="cart-note">پرداخت شما در درگاه آزمایشی انجام می‌شود و هیچ داده کارت بانکی ذخیره نمی‌گردد.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/pages/checkout.js"></script>
+</body>
+</html>

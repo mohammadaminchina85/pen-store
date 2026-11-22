@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>افزودن / ویرایش محصول | پن استور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-title="فرم محصول" data-admin-subtitle="اطلاعات محصول را کامل و دقیق وارد کنید">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" data-admin-topbar></header>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h2 id="form-title">افزودن محصول جدید</h2>
+            <p id="form-subtitle">محصول پس از ذخیره، بلافاصله در فروشگاه نمایش داده می‌شود.</p>
+          </div>
+          <div class="admin-page-head__actions">
+            <a class="btn btn--ghost btn--sm" href="/admin/products.html">بازگشت به فهرست</a>
+          </div>
+        </div>
+
+        <div class="admin-detail-grid">
+          <form class="admin-card admin-form" id="product-form" novalidate>
+            <div class="admin-card__head">
+              <h3>اطلاعات اصلی</h3>
+              <span class="badge badge--neutral" id="form-mode">ایجاد</span>
+            </div>
+            <div class="admin-card__body" style="display:grid;gap:16px">
+              <div class="form-error" id="form-error" role="alert"></div>
+
+              <div class="admin-form__grid">
+                <div class="field span-2">
+                  <label class="field__label" for="name">نام محصول <span class="req">*</span></label>
+                  <input class="input" id="name" maxlength="120" required placeholder="مثلاً خودکار پارکر جوتِر استیل">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="categoryId">دسته‌بندی <span class="req">*</span></label>
+                  <select class="select" id="categoryId" required>
+                    <option value="">در حال بارگذاری…</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="slug">نامک URL <span class="muted" style="font-weight:400">(اختیاری)</span></label>
+                  <input class="input ltr" id="slug" maxlength="120" placeholder="parker-jotter-steel">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="brand">برند</label>
+                  <input class="input" id="brand" maxlength="60" placeholder="پارکر">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="material">جنس بدنه</label>
+                  <input class="input" id="material" maxlength="60" placeholder="استیل با روکش کروم">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="inkColor">رنگ جوهر</label>
+                  <input class="input" id="inkColor" maxlength="60" placeholder="آبی">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="tipSize">سایز نوک</label>
+                  <input class="input" id="tipSize" maxlength="60" placeholder="۰.۷ میلی‌متر">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="price">قیمت (تومان) <span class="req">*</span></label>
+                  <input class="input" id="price" type="number" min="0" step="1000" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="stock">موجودی انبار <span class="req">*</span></label>
+                  <input class="input" id="stock" type="number" min="0" step="1" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="warrantyMonths">ضمانت (ماه)</label>
+                  <input class="input" id="warrantyMonths" type="number" min="0" max="120" step="1" value="12">
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="description">توضیحات محصول <span class="req">*</span></label>
+                <textarea class="textarea" id="description" maxlength="3000" required placeholder="ویژگی‌ها، تجربه نوشتن و نکات مهم محصول…"></textarea>
+              </div>
+
+              <div class="field">
+                <label class="field__label">تصویر اصلی <span class="req">*</span></label>
+                <div class="image-uploader">
+                  <div class="image-uploader__preview" id="image-preview">بدون تصویر</div>
+                  <div class="image-uploader__controls">
+                    <input class="input" id="image" placeholder="/assets/images/products/example.webp" required>
+                    <label class="file-btn">
+                      <input type="file" id="image-file" accept="image/jpeg,image/png,image/webp">
+                      <span>بارگذاری فایل تصویر (JPG/PNG/WebP، حداکثر ۳ مگابایت)</span>
+                    </label>
+                    <p class="field__hint">می‌توانید از تصاویر موجود در <span class="ltr">/assets/images/products/</span> استفاده کنید یا تصویر جدید بارگذاری کنید.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="images">تصاویر گالری <span class="muted" style="font-weight:400">(هر خط یک آدرس)</span></label>
+                <textarea class="textarea" id="images" placeholder="/assets/images/products/example-detail.webp"></textarea>
+              </div>
+
+              <div class="admin-options">
+                <div class="admin-options__head">
+                  <div>
+                    <h4>گزینه‌های سفارشی‌سازی</h4>
+                    <p>برای محصولاتی که رنگ بدنه یا رنگ جوهر قابل انتخاب دارند، گروه گزینه تعریف کنید. اختلاف قیمت هر مقدار به قیمت پایه اضافه می‌شود.</p>
+                  </div>
+                  <button class="btn btn--ghost btn--sm" type="button" id="add-option-group">افزودن گروه گزینه</button>
+                </div>
+                <div class="admin-options__list" id="options-editor"></div>
+              </div>
+
+              <div style="display:flex;gap:20px;flex-wrap:wrap">
+                <label class="checkbox"><input type="checkbox" id="isActive" checked> <span>نمایش در فروشگاه (فعال)</span></label>
+                <label class="checkbox"><input type="checkbox" id="isFeatured"> <span>نمایش در بخش «منتخب بوتیک»</span></label>
+              </div>
+
+              <div class="admin-form__actions">
+                <button class="btn btn--brass" type="submit" id="save-product">ذخیره محصول</button>
+                <a class="btn btn--ghost" href="/admin/products.html">انصراف</a>
+                <button class="btn btn--danger" type="button" id="delete-product" hidden>حذف محصول</button>
+              </div>
+            </div>
+          </form>
+
+          <aside style="display:grid;gap:16px">
+            <section class="admin-card">
+              <div class="admin-card__head"><h3>راهنمای ثبت</h3></div>
+              <div class="admin-card__body" style="font-size:11px;line-height:2;color:var(--muted)">
+                <p>• نام محصول باید دقیق و قابل جستجو باشد.</p>
+                <p>• قیمت به تومان و بدون جداکننده وارد شود.</p>
+                <p>• موجودی انبار با رزروهای فعال سازگار خواهد بود؛ اگر موجودی را کمتر از تعداد رزروشده وارد کنید، سرور خطا می‌دهد.</p>
+                <p>• تصویر اصلی در کارت محصول و گالری استفاده می‌شود. برای گالری می‌توانید تصویر «نمای نزدیک» همان محصول را اضافه کنید.</p>
+                <p>• گزینه‌های سفارشی‌سازی فقط برای همین محصول اعمال می‌شوند؛ قیمت نهایی در سرور محاسبه و در سفارش ذخیره می‌شود.</p>
+                <p>• با تغییر گزینه‌های یک محصول، اقلام قبلی آن محصول در سبدهای خرید حذف می‌شوند تا انتخاب نامعتبر باقی نماند.</p>
+                <p>• غیرفعال کردن محصول، آن را از فروشگاه حذف می‌کند اما سابقه سفارش‌ها حفظ می‌شود.</p>
+              </div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card__head"><h3>پیش‌نمایش کارت</h3></div>
+              <div class="admin-card__body">
+                <div id="card-preview" style="font-size:11px;color:var(--muted)">پس از وارد کردن نام و قیمت، پیش‌نمایش اینجا نمایش داده می‌شود.</div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/pages/admin-product-form.js"></script>
+</body>
+</html>

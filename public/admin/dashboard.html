@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد مدیریت | پن استور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-title="داشبورد" data-admin-subtitle="نمای کلی فروش، سفارش‌ها و موجودی">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" data-admin-topbar></header>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h2>خلاصه امروز</h2>
+            <p id="today-label">در حال دریافت داده‌های فروشگاه…</p>
+          </div>
+          <div class="admin-page-head__actions">
+            <a class="btn btn--outline btn--sm" href="/admin/orders.html">مدیریت سفارش‌ها</a>
+            <a class="btn btn--brass btn--sm" href="/admin/product-form.html">افزودن محصول</a>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="stat-grid">
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:26px;width:70%;margin-top:12px"></div><div class="skeleton" style="height:12px;width:50%;margin-top:8px"></div></div>
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:26px;width:70%;margin-top:12px"></div><div class="skeleton" style="height:12px;width:50%;margin-top:8px"></div></div>
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:26px;width:70%;margin-top:12px"></div><div class="skeleton" style="height:12px;width:50%;margin-top:8px"></div></div>
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:26px;width:70%;margin-top:12px"></div><div class="skeleton" style="height:12px;width:50%;margin-top:8px"></div></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div style="display:grid;gap:16px">
+            <section class="admin-card">
+              <div class="admin-card__head">
+                <h3>درآمد ۷ روز گذشته</h3>
+                <span class="badge badge--brass" id="week-revenue">—</span>
+              </div>
+              <div class="admin-card__body">
+                <div class="bar-chart" id="revenue-chart"></div>
+              </div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card__head">
+                <h3>آخرین سفارش‌ها</h3>
+                <a class="btn-link" href="/admin/orders.html">همه سفارش‌ها <span aria-hidden="true">←</span></a>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>شماره سفارش</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
+                  <tbody id="latest-orders">
+                    <tr><td colspan="5"><div class="skeleton" style="height:30px"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div style="display:grid;gap:16px">
+            <section class="admin-card">
+              <div class="admin-card__head"><h3>وضعیت سفارش‌ها</h3></div>
+              <div class="admin-card__body" id="status-breakdown">
+                <div class="skeleton" style="height:80px"></div>
+              </div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card__head">
+                <h3>پرفروش‌ترین محصولات</h3>
+                <a class="btn-link" href="/admin/products.html">محصولات <span aria-hidden="true">←</span></a>
+              </div>
+              <div class="admin-card__body" id="top-products">
+                <div class="skeleton" style="height:120px"></div>
+              </div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card__head"><h3>دسترسی سریع</h3></div>
+              <div class="admin-card__body" style="display:grid;gap:8px">
+                <a class="admin-nav__link" href="/admin/inventory.html" style="color:var(--ink);background:var(--cream)"><span>بررسی موجودی انبار</span><span class="admin-nav__badge" style="background:var(--warning-bg);color:var(--warning)" id="low-stock-badge">—</span></a>
+                <a class="admin-nav__link" href="/admin/payments.html" style="color:var(--ink);background:var(--cream)"><span>گزارش پرداخت‌ها</span></a>
+                <a class="admin-nav__link" href="/admin/categories.html" style="color:var(--ink);background:var(--cream)"><span>مدیریت دسته‌بندی‌ها</span></a>
+                <a class="admin-nav__link" href="/admin/customers.html" style="color:var(--ink);background:var(--cream)"><span>فهرست مشتریان</span></a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/pages/admin-dashboard.js"></script>
+</body>
+</html>

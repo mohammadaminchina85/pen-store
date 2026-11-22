@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه قلم و خودکار | پن استور</title>
+  <meta name="description" content="خرید آنلاین خودکار، قلم جوهر و ست هدیه از پارکر، لامی، واترمن، پایلوت و جینهاو؛ فیلتر بر اساس دسته‌بندی، قیمت و موجودی.">
+  <meta name="theme-color" content="#0b1424">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="/">خانه</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">فروشگاه</span>
+        </nav>
+        <h1 id="shop-title">فروشگاه قلم و خودکار</h1>
+        <p id="shop-subtitle">مجموعه‌ای منتخب از خودکارهای روزمره، قلم‌های جوهر، ست‌های هدیه و خودکارهای تبلیغاتی.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="shop-layout">
+        <aside class="filters" aria-label="فیلتر محصولات">
+          <div class="filters__head">
+            <strong>فیلترها</strong>
+            <a class="btn-link" href="/shop.html" style="font-size:11px">حذف همه</a>
+          </div>
+          <form class="filters__body" id="filters-form">
+            <div class="filter-group">
+              <label class="filter-group__title" for="filter-q">جستجو</label>
+              <div class="input-group">
+                <input class="input" id="filter-q" name="q" type="search" placeholder="نام قلم یا برند…" autocomplete="off">
+                <span style="position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted-2);pointer-events:none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__title">دسته‌بندی</div>
+              <div class="filter-list" id="filter-categories">
+                <div class="skeleton" style="height:34px"></div>
+                <div class="skeleton" style="height:34px;margin-top:4px"></div>
+                <div class="skeleton" style="height:34px;margin-top:4px"></div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__title">محدوده قیمت (تومان)</div>
+              <div class="price-inputs">
+                <input class="input" name="minPrice" id="filter-min" type="number" min="0" step="10000" placeholder="از">
+                <input class="input" name="maxPrice" id="filter-max" type="number" min="0" step="10000" placeholder="تا">
+              </div>
+              <p class="field__hint" id="price-hint">حداقل و حداکثر قیمت را وارد کنید.</p>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__title">موجودی</div>
+              <label class="checkbox">
+                <input type="checkbox" name="inStock" value="1" id="filter-instock">
+                <span>فقط محصولات موجود</span>
+              </label>
+            </div>
+
+            <div class="filter-actions">
+              <button class="btn btn--block" type="submit">اعمال فیلترها</button>
+              <a class="btn btn--ghost btn--block" href="/shop.html">حذف همه فیلترها</a>
+            </div>
+          </form>
+        </aside>
+
+        <section aria-labelledby="products-title">
+          <h2 id="products-title" class="sr-only">فهرست محصولات</h2>
+          <div class="shop-toolbar">
+            <div class="shop-toolbar__count" id="result-count" aria-live="polite">در حال بارگذاری…</div>
+            <div class="shop-toolbar__right">
+              <label class="sr-only" for="sort-select">مرتب‌سازی</label>
+              <select class="select" id="sort-select">
+                <option value="newest">جدیدترین</option>
+                <option value="popular">محبوب‌ترین</option>
+                <option value="price_asc">ارزان‌ترین</option>
+                <option value="price_desc">گران‌ترین</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-filters" id="active-filters"></div>
+
+          <div class="product-grid" id="shop-grid" aria-live="polite">
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+
+          <nav class="pagination" id="pagination" aria-label="صفحه‌بندی"></nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/pages/shop.js"></script>
+</body>
+</html>

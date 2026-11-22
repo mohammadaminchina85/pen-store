@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جزئیات محصول | پن استور</title>
+  <meta name="description" content="مشخصات کامل، قیمت و موجودی قلم در پن استور.">
+  <meta name="theme-color" content="#0b1424">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="/">خانه</a>
+        <span aria-hidden="true">/</span>
+        <a href="/shop.html">فروشگاه</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-name" aria-current="page">جزئیات محصول</span>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="product-layout" id="product-layout">
+        <div class="product-gallery">
+          <div class="product-gallery__main skeleton" id="gallery-main"></div>
+          <div class="product-gallery__thumbs" id="gallery-thumbs"></div>
+        </div>
+        <div class="product-info" id="product-info">
+          <div class="skeleton" style="height:24px;width:30%"></div>
+          <div class="skeleton" style="height:44px;width:80%;margin-top:16px"></div>
+          <div class="skeleton" style="height:20px;width:55%;margin-top:14px"></div>
+          <div class="skeleton" style="height:120px;width:100%;margin-top:24px"></div>
+          <div class="skeleton" style="height:160px;width:100%;margin-top:20px"></div>
+        </div>
+      </div>
+
+      <section class="product-sections" id="product-sections" hidden aria-label="اطلاعات بیشتر محصول">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" aria-controls="tab-desc" id="tab-btn-desc" class="is-active" data-tab="desc">توضیحات</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tab-specs" id="tab-btn-specs" data-tab="specs">مشخصات فنی</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="tab-ship" id="tab-btn-ship" data-tab="ship">ارسال و بازگشت</button>
+        </div>
+        <div class="tab-panel prose" id="tab-desc" role="tabpanel" aria-labelledby="tab-btn-desc"></div>
+        <div class="tab-panel prose" id="tab-specs" role="tabpanel" aria-labelledby="tab-btn-specs" hidden></div>
+        <div class="tab-panel prose" id="tab-ship" role="tabpanel" aria-labelledby="tab-btn-ship" hidden>
+          <h3>ارسال سفارش</h3>
+          <p>سفارش‌های ثبت‌شده تا ساعت ۱۴ در روزهای کاری، همان روز بسته‌بندی و تحویل پست می‌شوند. تهران معمولاً ۲۴ ساعته و شهرستان‌ها ۲ تا ۴ روز کاری زمان می‌برند.</p>
+          <p>برای خریدهای بالای ۲٬۰۰۰٬۰۰۰ تومان ارسال رایگان است؛ در غیر این صورت هزینه ارسال ۴۹٬۰۰۰ تومان به سفارش اضافه می‌شود.</p>
+          <h3>ضمانت بازگشت</h3>
+          <p>تا ۷ روز پس از دریافت، در صورت سالم بودن بسته‌بندی و استفاده‌نشدن قلم، می‌توانید کالا را مرجوع کنید. برای قلم‌های جوهر، کارتریج مصرف‌شده قابل بازگشت نیست.</p>
+          <h3>ضمانت اصالت</h3>
+          <p>تمام محصولات پن استور از تأمین‌کنندگان معتبر تهیه می‌شوند. در صورت مشاهده هرگونه مغایرت، کالا تعویض یا مبلغ آن بازگردانده می‌شود.</p>
+        </div>
+      </section>
+
+      <section class="product-sections" id="similar-section" hidden aria-labelledby="similar-title">
+        <div class="section__head" style="margin-bottom:22px">
+          <div>
+            <span class="eyebrow">پیشنهاد مرتبط</span>
+            <h2 class="section__title" id="similar-title" style="font-size:24px">قلم‌های مشابه</h2>
+          </div>
+          <a class="btn-link" href="/shop.html">مشاهده همه <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="product-grid" id="similar-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/pages/product.js"></script>
+</body>
+</html>

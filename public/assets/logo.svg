@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="نشان پن استور">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4c58a"/>
+      <stop offset="0.5" stop-color="#c8a15a"/>
+      <stop offset="1" stop-color="#9f7736"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16263f"/>
+      <stop offset="1" stop-color="#0b1424"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 2C42.5 14.5 53 27.5 53 39.2 53 50.5 43.7 60.4 32 62 20.3 60.4 11 50.5 11 39.2 11 27.5 21.5 14.5 32 2Z" fill="url(#ink)"/>
+  <path d="M32 6.5C40.8 17.3 49.5 28.6 49.5 39.2c0 9.5-7.7 17.6-17.5 19V6.5Z" fill="#1c3150" opacity=".55"/>
+  <path d="M32 16v38" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="32" cy="30" r="4.1" fill="#f7f3ea" stroke="url(#gold)" stroke-width="1.4"/>
+  <path d="M32 6.5c3.4 4.4 6.6 8.9 9.4 13.3L32 23.4l-9.4-3.6C25.4 15.4 28.6 10.9 32 6.5Z" fill="url(#gold)" opacity=".92"/>
+  <path d="M18.5 22.5c2.7 6.8 7.1 12.4 13.5 16.8" stroke="#e4c58a" stroke-width=".8" fill="none" opacity=".55"/>
+</svg>

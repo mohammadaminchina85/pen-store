@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دسته‌بندی‌ها | پن استور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-title="دسته‌بندی‌ها" data-admin-subtitle="ساخت و مدیریت دسته‌بندی محصولات">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" data-admin-topbar></header>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h2>دسته‌بندی محصولات</h2>
+            <p>دسته‌بندی‌ها در صفحه فروشگاه و فیلترها نمایش داده می‌شوند.</p>
+          </div>
+        </div>
+
+        <div class="admin-detail-grid">
+          <section class="admin-card">
+            <div class="admin-card__head">
+              <h3>فهرست دسته‌بندی‌ها</h3>
+              <span class="badge badge--neutral" id="category-count">—</span>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>نام</th><th>نامک</th><th>تعداد محصول</th><th>توضیحات</th><th>عملیات</th></tr>
+                </thead>
+                <tbody id="categories-table">
+                  <tr><td colspan="5"><div class="skeleton" style="height:100px"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside>
+            <form class="admin-card admin-form" id="category-form">
+              <div class="admin-card__head">
+                <h3 id="category-form-title">افزودن دسته‌بندی</h3>
+                <span class="badge badge--neutral" id="category-mode">ایجاد</span>
+              </div>
+              <div class="admin-card__body" style="display:grid;gap:14px">
+                <div class="form-error" id="category-error" role="alert"></div>
+                <div class="field">
+                  <label class="field__label" for="category-name">نام دسته‌بندی <span class="req">*</span></label>
+                  <input class="input" id="category-name" maxlength="60" required placeholder="مثلاً خودکار روزمره">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="category-slug">نامک URL <span class="muted" style="font-weight:400">(اختیاری)</span></label>
+                  <input class="input ltr" id="category-slug" maxlength="80" placeholder="everyday">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="category-description">توضیحات</label>
+                  <textarea class="textarea" id="category-description" maxlength="300" placeholder="توضیح کوتاه برای صفحه دسته‌بندی…"></textarea>
+                </div>
+                <div class="admin-form__actions">
+                  <button class="btn btn--brass" type="submit" id="save-category">ذخیره دسته‌بندی</button>
+                  <button class="btn btn--ghost" type="button" id="cancel-edit" hidden>انصراف</button>
+                </div>
+              </div>
+            </form>
+            <div class="admin-card" style="margin-top:16px">
+              <div class="admin-card__body" style="font-size:10.5px;line-height:2;color:var(--muted)">
+                نامک (slug) در آدرس صفحه فروشگاه استفاده می‌شود. اگر خالی بگذارید، از نام دسته ساخته می‌شود.
+                حذف دسته‌ای که محصول دارد مجاز نیست؛ ابتدا محصولات آن را جابه‌جا کنید.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/pages/admin-categories.js"></script>
+</body>
+</html>

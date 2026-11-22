@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبد خرید | پن استور</title>
+  <meta name="description" content="بازبینی سبد خرید، تعداد اقلام و هزینه ارسال در پن استور.">
+  <meta name="theme-color" content="#0b1424">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container page-head__inner">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+          <a href="/">خانه</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">سبد خرید</span>
+        </nav>
+        <h1>سبد خرید</h1>
+        <p>اقلام انتخابی خود را بررسی کنید؛ موجودی و قیمت‌ها هنگام ثبت سفارش دوباره در سرور کنترل می‌شوند.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cart-layout" id="cart-layout">
+        <section aria-labelledby="cart-items-title">
+          <div class="cart-card">
+            <div class="cart-card__head">
+              <span id="cart-items-title">اقلام سبد خرید</span>
+              <span id="cart-items-count" class="muted" style="font-weight:500">—</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+              <div style="padding:20px">
+                <div class="skeleton" style="height:90px;margin-bottom:12px"></div>
+                <div class="skeleton" style="height:90px"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;flex-wrap:wrap">
+            <a class="btn btn--ghost" href="/shop.html"><span aria-hidden="true">→</span> ادامه خرید</a>
+            <button class="btn btn--danger btn--sm" type="button" id="clear-cart" hidden>خالی کردن سبد</button>
+          </div>
+        </section>
+
+        <aside class="cart-summary" aria-labelledby="summary-title">
+          <h2 class="cart-summary__title" id="summary-title">خلاصه سفارش</h2>
+          <div id="summary-body">
+            <div class="skeleton" style="height:18px;margin-bottom:10px"></div>
+            <div class="skeleton" style="height:18px;margin-bottom:10px"></div>
+            <div class="skeleton" style="height:44px;margin-top:18px"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/pages/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت‌نام | پن استور</title>
+  <meta name="description" content="ساخت حساب کاربری در پن استور برای خرید آسان و پیگیری سفارش‌ها.">
+  <meta name="theme-color" content="#0b1424">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <div class="auth">
+      <div class="auth__visual">
+        <img src="/assets/images/banners/desk-editorial.webp" alt="دفتر یادداشت و عینک روی میز" width="900" height="1100">
+        <div class="auth__visual-body">
+          <div class="auth__quote">“</div>
+          <h2>به بوتیک قلم خوش آمدید.</h2>
+          <p>عضویت در پن استور رایگان است. با ساخت حساب، سبد خرید خود را ذخیره کنید، سفارش‌ها را پیگیری کنید و اولین نفر از تازه‌ها باخبر شوید.</p>
+          <span class="auth__badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            اطلاعات شما نزد ما محفوظ است
+          </span>
+        </div>
+      </div>
+
+      <div class="auth__panel">
+        <div class="auth__form">
+          <div class="auth__head">
+            <span class="eyebrow">عضویت رایگان</span>
+            <h1>ساخت حساب کاربری</h1>
+            <p>اطلاعات زیر را تکمیل کنید؛ کمتر از یک دقیقه زمان می‌برد.</p>
+          </div>
+
+          <form id="register-form" novalidate>
+            <div class="form-error" id="register-error" role="alert"></div>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="firstName">نام <span class="req">*</span></label>
+                <input class="input" id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="50" required>
+                <span class="field-error" data-error-for="firstName"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="lastName">نام خانوادگی <span class="req">*</span></label>
+                <input class="input" id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="50" required>
+                <span class="field-error" data-error-for="lastName"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="phone">شماره موبایل <span class="req">*</span></label>
+                <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="۰۹xxxxxxxxx" required>
+                <span class="field-error" data-error-for="phone"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="email">ایمیل <span class="req">*</span></label>
+                <input class="input" id="email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" required>
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+              <div class="field span-2">
+                <label class="field__label" for="password">رمز عبور <span class="req">*</span></label>
+                <input class="input" id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <span class="field__hint">حداقل ۸ کاراکتر، شامل حرف و رقم.</span>
+                <span class="field-error" data-error-for="password"></span>
+              </div>
+              <div class="field span-2">
+                <label class="field__label" for="confirmPassword">تکرار رمز عبور <span class="req">*</span></label>
+                <input class="input" id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <span class="field-error" data-error-for="confirmPassword"></span>
+              </div>
+            </div>
+            <label class="checkbox" style="margin-top:2px">
+              <input type="checkbox" id="terms" required>
+              <span>با <a href="/#about" style="color:var(--brass-dark);font-weight:600">شرایط استفاده</a> و سیاست حریم خصوصی پن استور موافقم.</span>
+            </label>
+            <span class="field-error" data-error-for="terms"></span>
+            <button class="btn btn--brass btn--lg btn--block" type="submit" id="register-submit">ساخت حساب</button>
+          </form>
+
+          <div class="auth__divider">یا</div>
+          <p class="auth__foot">قبلاً ثبت‌نام کرده‌اید؟ <a href="/login.html">وارد شوید</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer data-site-footer></footer>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/pages/auth.js"></script>
+</body>
+</html>

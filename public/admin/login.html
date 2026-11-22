@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود مدیر | پن استور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-login-body">
+  <main class="admin-login">
+    <div class="admin-login__brand">
+      <img src="/assets/logo.svg" alt="پن استور">
+      <span class="brand__name" style="display:block;font-family:var(--font-display);letter-spacing:.16em;color:var(--ink)">PEN STORE</span>
+      <p>ADMINISTRATION PANEL</p>
+    </div>
+    <h1>ورود به پنل مدیریت</h1>
+    <p class="admin-login__sub">دسترسی فقط برای حساب مدیر مجاز است.</p>
+
+    <form id="admin-login-form" novalidate>
+      <div class="form-error" id="admin-login-error" role="alert"></div>
+      <div class="field">
+        <label class="field__label" for="identifier">ایمیل مدیر</label>
+        <input class="input" id="identifier" type="text" autocomplete="username" placeholder="admin@penstore.ir" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="password">رمز عبور</label>
+        <input class="input" id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn--brass btn--block" type="submit" id="admin-login-submit">ورود به پنل</button>
+    </form>
+
+    <div class="admin-login__note">
+      حساب مدیر نمونه:<br>
+      <code>admin@penstore.ir</code> / <code>Admin@1234</code>
+    </div>
+    <p class="admin-login__back"><a href="/">بازگشت به فروشگاه</a></p>
+  </main>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/pages/admin-login.js"></script>
+</body>
+</html>

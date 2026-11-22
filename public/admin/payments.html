@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پرداخت‌ها | پن استور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-title="پرداخت‌ها" data-admin-subtitle="تراکنش‌های درگاه آزمایشی و وضعیت تأیید آن‌ها">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" data-admin-topbar></header>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h2>تراکنش‌های پرداخت</h2>
+            <p>همه پرداخت‌ها از درگاه آزمایشی مستقل پن استور انجام شده‌اند؛ هیچ داده کارت بانکی ذخیره نمی‌شود.</p>
+          </div>
+          <div class="admin-page-head__actions">
+            <a class="btn btn--outline btn--sm" href="/admin/orders.html">سفارش‌ها</a>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="payment-stats">
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:24px;width:60%;margin-top:12px"></div></div>
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:24px;width:60%;margin-top:12px"></div></div>
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:24px;width:60%;margin-top:12px"></div></div>
+          <div class="stat-card"><div class="skeleton" style="height:36px;width:36px;border-radius:10px"></div><div class="skeleton" style="height:24px;width:60%;margin-top:12px"></div></div>
+        </div>
+
+        <section class="admin-card">
+          <form class="filter-bar" id="payments-filter">
+            <div class="field">
+              <label class="field__label" for="f-q">جستجو</label>
+              <input class="input" id="f-q" type="search" placeholder="شناسه تراکنش، کد پیگیری یا شماره سفارش…">
+            </div>
+            <div class="field" style="max-width:190px">
+              <label class="field__label" for="f-status">وضعیت تراکنش</label>
+              <select class="select" id="f-status">
+                <option value="">همه وضعیت‌ها</option>
+                <option value="pending">در انتظار</option>
+                <option value="paid">موفق</option>
+                <option value="failed">ناموفق</option>
+                <option value="cancelled">لغوشده</option>
+              </select>
+            </div>
+            <button class="btn btn--sm" type="submit">اعمال فیلتر</button>
+            <a class="btn btn--ghost btn--sm" href="/admin/payments.html">حذف فیلتر</a>
+          </form>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>شناسه تراکنش</th>
+                  <th>سفارش</th>
+                  <th>مشتری</th>
+                  <th>مبلغ</th>
+                  <th>درگاه</th>
+                  <th>وضعیت</th>
+                  <th>کد پیگیری</th>
+                  <th>تاریخ</th>
+                </tr>
+              </thead>
+              <tbody id="payments-table">
+                <tr><td colspan="8"><div class="skeleton" style="height:90px"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="payments-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/pages/admin-payments.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت سفارش‌ها | پن استور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin-title="سفارش‌ها" data-admin-subtitle="پیگیری، تغییر وضعیت و بررسی سفارش‌های فروشگاه">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" data-admin-topbar></header>
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h2>فهرست سفارش‌ها</h2>
+            <p>سفارش‌ها بر اساس تاریخ ثبت مرتب شده‌اند. برای تغییر وضعیت، جزئیات سفارش را باز کنید.</p>
+          </div>
+          <div class="admin-page-head__actions">
+            <a class="btn btn--outline btn--sm" href="/admin/payments.html">گزارش پرداخت‌ها</a>
+          </div>
+        </div>
+
+        <section class="admin-card">
+          <form class="filter-bar" id="orders-filter">
+            <div class="field">
+              <label class="field__label" for="f-q">جستجو</label>
+              <input class="input" id="f-q" name="q" type="search" placeholder="شماره سفارش، نام گیرنده، موبایل یا ایمیل…">
+            </div>
+            <div class="field" style="max-width:190px">
+              <label class="field__label" for="f-status">وضعیت سفارش</label>
+              <select class="select" id="f-status" name="status">
+                <option value="">همه وضعیت‌ها</option>
+                <option value="pending_payment">در انتظار پرداخت</option>
+                <option value="paid">پرداخت‌شده</option>
+                <option value="processing">در حال آماده‌سازی</option>
+                <option value="shipped">ارسال‌شده</option>
+                <option value="delivered">تحویل‌شده</option>
+                <option value="cancelled">لغوشده</option>
+              </select>
+            </div>
+            <div class="field" style="max-width:190px">
+              <label class="field__label" for="f-payment">وضعیت پرداخت</label>
+              <select class="select" id="f-payment" name="paymentStatus">
+                <option value="">همه</option>
+                <option value="unpaid">پرداخت‌نشده</option>
+                <option value="paid">پرداخت‌شده</option>
+                <option value="failed">ناموفق</option>
+                <option value="cancelled">لغوشده</option>
+              </select>
+            </div>
+            <button class="btn btn--sm" type="submit">اعمال فیلتر</button>
+            <a class="btn btn--ghost btn--sm" href="/admin/orders.html">حذف فیلتر</a>
+          </form>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>شماره سفارش</th>
+                  <th>مشتری</th>
+                  <th>گیرنده</th>
+                  <th>مبلغ نهایی</th>
+                  <th>وضعیت پرداخت</th>
+                  <th>وضعیت سفارش</th>
+                  <th>تاریخ</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table">
+                <tr><td colspan="8"><div class="skeleton" style="height:90px"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="orders-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script src="/assets/js/pages/admin-orders.js"></script>
+</body>
+</html>
