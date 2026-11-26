@@ -1,5 +1,5 @@
 /* ============================================================
-   اجرای پرس‌وجوهای نمونه database/queries.sql
+   اجرای کوئری‌های نمونه از database/queries.sql
    استفاده:
      npm run db:queries
      npm run db:queries -- --markdown   (ذخیره در docs/SQL-Query-Results.md)
@@ -93,7 +93,7 @@ function main() {
   const source = fs.readFileSync(QUERIES_FILE, 'utf8');
   const queries = parseQueries(source);
   if (!queries.length) {
-    console.error('هیچ پرس‌وجویی در database/queries.sql پیدا نشد.');
+    console.error('هیچ کوئری‌ای در database/queries.sql پیدا نشد.');
     process.exitCode = 1;
     return;
   }
@@ -102,9 +102,9 @@ function main() {
   const results = [];
   let failed = 0;
 
-  console.log('PEN STORE — اجرای پرس‌وجوهای نمونه');
+  console.log('PEN STORE — اجرای کوئری‌های نمونه');
   console.log(`پایگاه داده: ${config.dbPath}`);
-  console.log(`تعداد پرس‌وجو: ${queries.length}`);
+  console.log(`تعداد کوئری: ${queries.length}`);
   console.log('');
 
   queries.forEach((query, index) => {
@@ -132,15 +132,15 @@ function main() {
       timeStyle: 'short',
     }).format(new Date());
     const parts = [
-      '# خروجی اجرای پرس‌وجوهای SQL',
+      '# خروجی اجرای کوئری‌های SQL',
       '',
-      'این فایل به‌صورت خودکار با اجرای `npm run db:queries -- --markdown` تولید می‌شود.',
+      'این فایل را `npm run db:queries -- --markdown` می‌سازد؛ دستی ویرایش نکنید.',
       '',
       `- پایگاه داده: \`${config.dbPath}\``,
-      `- تعداد پرس‌وجو: ${queries.length}`,
+      `- تعداد کوئری: ${queries.length}`,
       `- زمان تولید: ${generated}`,
       '',
-      '> خروجی زیر روی داده‌های نمونه پروژه اجرا شده است؛ اعداد ممکن است پس از ثبت سفارش جدید تغییر کنند.',
+      '> خروجی روی داده‌های نمونه اجرا شده است. اگر سفارش جدید ثبت کنید یا پایگاه داده را از نو بسازید، اعداد عوض می‌شوند.',
       '',
     ];
 

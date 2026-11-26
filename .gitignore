@@ -8,6 +8,7 @@ tmp/
 coverage/
 logs/
 *.log
+pen-store.zip
 .DS_Store
 Thumbs.db
 public/uploads/products/*

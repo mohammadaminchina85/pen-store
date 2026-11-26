@@ -1,4 +1,4 @@
-/* Checkout page */
+/* صفحه تسویه‌حساب */
 (function () {
   'use strict';
   const P = window.PenStore;

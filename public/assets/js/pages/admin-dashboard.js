@@ -1,4 +1,4 @@
-/* Admin dashboard */
+/* داشبورد مدیریت */
 (function () {
   'use strict';
   const A = window.Admin;

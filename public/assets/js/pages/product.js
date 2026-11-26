@@ -1,4 +1,4 @@
-/* Product detail page */
+/* صفحه جزئیات محصول */
 (function () {
   'use strict';
   const P = window.PenStore;

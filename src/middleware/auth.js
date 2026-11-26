@@ -36,7 +36,7 @@ function requireAdmin(req, res, next) {
   return next();
 }
 
-/** محافظت ساده CSRF: بررسی Origin برای درخواست‌های تغییردهنده */
+/** CSRF ساده: برای درخواست‌های POST/PATCH/DELETE، Origin را با host مقایسه می‌کنم. */
 function sameOrigin(req, res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
   const origin = req.get('origin');

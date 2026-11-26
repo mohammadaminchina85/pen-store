@@ -1,4 +1,4 @@
-/* Shop page — filters, sorting, pagination */
+/* فروشگاه: فیلتر، مرتب‌سازی و صفحه‌بندی */
 (function () {
   'use strict';
   const P = window.PenStore;

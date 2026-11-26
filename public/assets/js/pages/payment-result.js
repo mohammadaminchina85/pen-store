@@ -1,4 +1,4 @@
-/* Payment result page */
+/* صفحه نتیجه پرداخت */
 (function () {
   'use strict';
   const P = window.PenStore;

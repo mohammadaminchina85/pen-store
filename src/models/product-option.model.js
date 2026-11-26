@@ -3,12 +3,11 @@ const { errors } = require('../utils/errors');
 const { slugify } = require('../utils/helpers');
 
 /**
- * گزینه‌های سفارشی‌سازی محصول (رنگ بدنه / رنگ جوهر)
- * -------------------------------------------------
- * product_options      : گروه گزینه برای هر محصول
- * product_option_values: مقدارهای هر گروه با اختلاف قیمت
- * cart_item_options    : انتخاب مشتری در سبد
- * order_item_options   : Snapshot انتخاب مشتری در سفارش
+ * گزینه‌های سفارشی‌سازی: رنگ بدنه و رنگ جوهر.
+ * - product_options: گروه گزینه برای هر محصول
+ * - product_option_values: مقدارهای هر گروه با اختلاف قیمت
+ * - cart_item_options: انتخاب مشتری در سبد
+ * - order_item_options: Snapshot انتخاب در سفارش
  */
 
 function groupValues(optionRows, valueRows) {
@@ -83,8 +82,8 @@ function listForProducts(productIds) {
 }
 
 /**
- * اعتبارسنجی انتخاب مشتری فقط با شناسه مقدارها.
- * قیمت و برچسب هرگز از کلاینت گرفته نمی‌شود.
+ * انتخاب مشتری را فقط با شناسه‌ها اعتبارسنجی می‌کنم.
+ * قیمت و برچسب را کلاینت نمی‌فرستد؛ همه از دیتابیس می‌خوانم.
  */
 function validateSelection(db, productId, optionValueIds = []) {
   const options = listForProduct(productId);
@@ -157,7 +156,7 @@ function variantKeyFromSelections(selections) {
     .join('|');
 }
 
-/** گزینه‌های انتخاب‌شده برای چند قلم سبد خرید */
+/** گزینه‌های انتخاب‌شده برای چند قلم در سبد خرید را برمی‌گردانم. */
 function getForCartItems(cartItemIds) {
   const ids = [...new Set((cartItemIds || []).map(Number).filter(Boolean))];
   const result = new Map();
@@ -184,7 +183,7 @@ function getForCartItems(cartItemIds) {
   return result;
 }
 
-/** Snapshot گزینه‌های ثبت‌شده روی اقلام سفارش */
+/** Snapshot گزینه‌های ثبت‌شده در اقلام سفارش را برمی‌گردانم. */
 function getForOrderItems(orderItemIds) {
   const ids = [...new Set((orderItemIds || []).map(Number).filter(Boolean))];
   const result = new Map();
@@ -218,7 +217,7 @@ function uniqueValue(base, used) {
   return value;
 }
 
-/** جایگزینی کامل گزینه‌های یک محصول (فقط داخل تراکنش فراخوانی شود) */
+/** گزینه‌های یک محصول را کامل جایگزین می‌کند. باید داخل تراکنش صدا زده شود. */
 function replaceForProduct(db, productId, options = []) {
   db.prepare('DELETE FROM product_options WHERE product_id = ?').run(productId);
 

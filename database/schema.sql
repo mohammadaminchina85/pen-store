@@ -1,12 +1,13 @@
 -- ============================================================
--- PEN STORE — طراحی پایگاه داده رابطه‌ای (SQLite)
+-- PEN STORE — اسکیمای پایگاه داده (SQLite)
 -- پروژه دانشگاهی درس پایگاه داده
--- اجرای این فایل با PRAGMA foreign_keys=ON انجام می‌شود.
+-- این فایل با PRAGMA foreign_keys=ON اجرا می‌شود.
 -- ============================================================
 
 PRAGMA foreign_keys = ON;
 
 -- 1) کاربران -------------------------------------------------
+-- مشتری و مدیر در همین جدول هستند و با role از هم جدا می‌شوند.
 CREATE TABLE IF NOT EXISTS users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     first_name    TEXT    NOT NULL,
@@ -20,6 +21,7 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 -- 2) دسته‌بندی محصولات --------------------------------------
+-- هر محصول دقیقاً یک دسته دارد.
 CREATE TABLE IF NOT EXISTS categories (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     name        TEXT NOT NULL UNIQUE,
@@ -29,6 +31,8 @@ CREATE TABLE IF NOT EXISTS categories (
 );
 
 -- 3) محصولات -------------------------------------------------
+-- reserved برای سفارش‌های در انتظار پرداخت رزرو می‌شود و
+-- available همیشه stock - reserved است.
 CREATE TABLE IF NOT EXISTS products (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     category_id     INTEGER NOT NULL,
@@ -54,6 +58,7 @@ CREATE TABLE IF NOT EXISTS products (
 );
 
 -- 4) تصاویر محصول (گالری) -----------------------------------
+-- تصویر اصلی در products.image است و بقیه اینجا.
 CREATE TABLE IF NOT EXISTS product_images (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     product_id INTEGER NOT NULL,
@@ -65,7 +70,7 @@ CREATE TABLE IF NOT EXISTS product_images (
 );
 
 -- 5) گزینه‌های سفارشی‌سازی محصول ------------------------------
--- هر محصول می‌تواند چند «گروه گزینه» داشته باشد؛ مثلاً رنگ بدنه یا رنگ جوهر.
+-- هر محصول می‌تواند چند گروه گزینه داشته باشد؛ مثلاً رنگ بدنه یا رنگ جوهر.
 CREATE TABLE IF NOT EXISTS product_options (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     product_id  INTEGER NOT NULL,
@@ -80,7 +85,8 @@ CREATE TABLE IF NOT EXISTS product_options (
         ON UPDATE CASCADE ON DELETE CASCADE
 );
 
--- هر گروه گزینه چند مقدار قابل انتخاب دارد؛ مثلاً مشکی، آبی، سرمه‌ای.
+-- هر گروه چند مقدار قابل انتخاب دارد؛ مثلاً مشکی، آبی، سرمه‌ای.
+-- price_delta اختلاف قیمت این مقدار با قیمت پایه محصول است.
 CREATE TABLE IF NOT EXISTS product_option_values (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     option_id   INTEGER NOT NULL,
@@ -96,6 +102,7 @@ CREATE TABLE IF NOT EXISTS product_option_values (
 );
 
 -- 6) سبد خرید ------------------------------------------------
+-- هر سبد یا مال کاربر است یا مال مهمان؛ CHECK پایین همین را تضمین می‌کند.
 CREATE TABLE IF NOT EXISTS carts (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER UNIQUE,
@@ -125,6 +132,7 @@ CREATE TABLE IF NOT EXISTS cart_items (
 );
 
 -- انتخاب گزینه‌های هر قلم سبد خرید
+-- از هر گروه فقط یک مقدار انتخاب می‌شود.
 CREATE TABLE IF NOT EXISTS cart_item_options (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     cart_item_id    INTEGER NOT NULL,
@@ -140,6 +148,8 @@ CREATE TABLE IF NOT EXISTS cart_item_options (
 );
 
 -- 7) سفارش‌ها -------------------------------------------------
+-- وضعیت سفارش و وضعیت پرداخت را جدا نگه می‌دارم تا پرداخت ناموفق
+-- سفارش را لغو نکند و کاربر بتواند دوباره تلاش کند.
 CREATE TABLE IF NOT EXISTS orders (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id        INTEGER NOT NULL,
@@ -167,6 +177,7 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 
 -- 8) اقلام سفارش (واسط چند‌به‌چند سفارش و محصول) -------------
+-- نام و قیمت را اینجا کپی می‌کنم تا تغییر بعدی محصول، سفارش قدیمی را عوض نکند.
 CREATE TABLE IF NOT EXISTS order_items (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     order_id     INTEGER NOT NULL,
@@ -184,8 +195,8 @@ CREATE TABLE IF NOT EXISTS order_items (
 );
 
 -- Snapshot گزینه‌های انتخاب‌شده در لحظه خرید.
--- option_id و option_value_id عمداً FK ندارند تا حذف/تغییر گزینه‌ها
--- سابقه سفارش‌های قدیمی را از بین نبرد؛ نام و برچسب نیز کپی می‌شوند.
+-- option_id و option_value_id عمداً FK ندارند تا حذف یا تغییر گزینه‌ها
+-- سابقه سفارش‌های قدیمی را از بین نبرد. نام و برچسب و رنگ هم کپی می‌شوند.
 CREATE TABLE IF NOT EXISTS order_item_options (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     order_item_id   INTEGER NOT NULL,
@@ -201,6 +212,7 @@ CREATE TABLE IF NOT EXISTS order_item_options (
 );
 
 -- 9) پرداخت‌ها ------------------------------------------------
+-- فقط شناسه تراکنش و مبلغ ذخیره می‌شود؛ هیچ داده کارتی اینجا نیست.
 CREATE TABLE IF NOT EXISTS payments (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     order_id     INTEGER NOT NULL,
@@ -217,6 +229,7 @@ CREATE TABLE IF NOT EXISTS payments (
 );
 
 -- 10) تاریخچه وضعیت سفارش (برای پیگیری) ----------------------
+-- خط زمانی سفارش در حساب کاربری و پنل مدیریت از اینجا خوانده می‌شود.
 CREATE TABLE IF NOT EXISTS order_status_history (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     order_id   INTEGER NOT NULL,
@@ -228,6 +241,7 @@ CREATE TABLE IF NOT EXISTS order_status_history (
 );
 
 -- 11) نشست‌های امن (Session Store) ----------------------------
+-- این جدول زیرساختی است و به کاربر یا سفارش FK ندارد.
 CREATE TABLE IF NOT EXISTS sessions (
     sid        TEXT PRIMARY KEY,
     sess       TEXT    NOT NULL,
@@ -235,6 +249,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 
 -- ایندکس‌ها ---------------------------------------------------
+-- برای فیلترها، مرتب‌سازی‌ها و JOINهایی که در کوئری‌ها زیاد استفاده می‌شوند.
 CREATE INDEX IF NOT EXISTS idx_products_category      ON products(category_id);
 CREATE INDEX IF NOT EXISTS idx_products_active        ON products(is_active, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_products_price         ON products(price);
@@ -256,6 +271,7 @@ CREATE INDEX IF NOT EXISTS idx_status_history_order   ON order_status_history(or
 CREATE INDEX IF NOT EXISTS idx_sessions_expires       ON sessions(expires_at);
 
 -- تریگر به‌روزرسانی خودکار updated_at --------------------------
+-- هر UPDATE روی orders، زمان آخرین تغییر را خودش می‌زند.
 CREATE TRIGGER IF NOT EXISTS trg_orders_updated_at
 AFTER UPDATE ON orders
 FOR EACH ROW
@@ -264,6 +280,7 @@ BEGIN
 END;
 
 -- ویو موجودی قابل فروش ---------------------------------------
+-- available همان stock - reserved است؛ در گزارش‌ها و کوئری q12 استفاده می‌شود.
 CREATE VIEW IF NOT EXISTS v_product_stock AS
 SELECT
     p.id,

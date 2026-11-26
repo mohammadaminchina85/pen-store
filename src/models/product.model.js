@@ -211,8 +211,8 @@ function update(id, data) {
         productOptionModel.signatureFromRows(existingOptions) !==
         productOptionModel.signature(data.options || []);
       if (changed) {
-        // با تغییر گزینه‌ها، اقلام سبد این محصول حذف می‌شوند تا انتخاب‌های
-        // حذف‌شده در سبد باقی نمانند؛ سابقه سفارش‌ها دست‌نخورده است.
+        // وقتی گزینه‌ها عوض می‌شوند، اقلام سبد این محصول را پاک می‌کنم
+        // تا انتخاب‌های قدیمی در سبد نمانند. سفارش‌ها دست‌نخورده می‌مانند.
         db.prepare('DELETE FROM cart_items WHERE product_id = ?').run(id);
         productOptionModel.replaceForProduct(db, id, data.options || []);
       }

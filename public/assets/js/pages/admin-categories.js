@@ -1,4 +1,4 @@
-/* Admin categories */
+/* مدیریت دسته‌بندی‌ها */
 (function () {
   'use strict';
   const A = window.Admin;

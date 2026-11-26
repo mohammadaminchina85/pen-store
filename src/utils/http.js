@@ -1,18 +1,18 @@
 const { errors } = require('./errors');
 
-/** پاسخ موفق استاندارد */
+/** پاسخ موفق با قالب { ok: true, data }. */
 function sendOk(res, data, statusCode = 200) {
   return res.status(statusCode).json({ ok: true, data });
 }
 
-/** پوشش‌دهنده کنترلرهای async */
+/** کنترلرهای async را می‌بندم تا خطاها به next بروند. */
 function asyncHandler(fn) {
   return function wrapped(req, res, next) {
     Promise.resolve(fn(req, res, next)).catch(next);
   };
 }
 
-/** اعتبارسنجی بدنه با Zod و تبدیل خطاها به پیام فارسی */
+/** بدنه را با Zod اعتبارسنجی می‌کنم و خطاها را به پیام فارسی تبدیل می‌کنم. */
 function parseBody(schema, body) {
   const result = schema.safeParse(body);
   if (!result.success) {

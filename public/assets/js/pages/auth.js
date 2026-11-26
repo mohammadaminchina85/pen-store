@@ -1,4 +1,4 @@
-/* Login + register */
+/* ورود و ثبت‌نام */
 (function () {
   'use strict';
   const P = window.PenStore;

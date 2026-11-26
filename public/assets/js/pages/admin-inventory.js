@@ -1,4 +1,4 @@
-/* Admin inventory */
+/* کنترل موجودی انبار */
 (function () {
   'use strict';
   const A = window.Admin;

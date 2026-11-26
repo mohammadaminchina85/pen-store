@@ -1,4 +1,4 @@
-/* Home page */
+/* صفحه اصلی */
 (function () {
   'use strict';
   const P = window.PenStore;

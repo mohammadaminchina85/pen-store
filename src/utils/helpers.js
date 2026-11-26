@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const config = require('../config');
 
-/** ساخت نامک خوانا برای URL (حروف فارسی حفظ می‌شوند) */
+/** نامک برای URL می‌سازم؛ حروف فارسی نگه داشته می‌شوند. */
 function slugify(value) {
   return String(value || '')
     .trim()
@@ -26,7 +26,7 @@ function uniqueSlug(db, table, base, excludeId = null) {
   return slug;
 }
 
-/** شماره سفارش یکتا مانند PEN-20261121-482913 */
+/** شماره سفارش یکتا می‌سازم، مثل PEN-20261121-482913. */
 function generateOrderNumber(db) {
   const now = new Date();
   const date = [
@@ -51,7 +51,7 @@ function generateReferenceId() {
   return `REF-${Date.now().toString().slice(-10)}-${crypto.randomInt(100000, 999999)}`;
 }
 
-/** محاسبه هزینه ارسال فقط در سرور */
+/** هزینه ارسال را فقط در سرور محاسبه می‌کنم. */
 function calculateShipping(subtotal) {
   if (subtotal <= 0) return 0;
   return subtotal >= config.freeShippingThreshold ? 0 : config.shippingCost;

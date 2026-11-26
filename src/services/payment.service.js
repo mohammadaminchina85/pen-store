@@ -51,8 +51,8 @@ function sandboxInfo(authority) {
 }
 
 /**
- * پردازش Callback درگاه آزمایشی.
- * تمام تغییرات موجودی و وضعیت در یک تراکنش دیتابیس انجام می‌شود.
+ * Callback درگاه آزمایشی را پردازش می‌کند.
+ * همه تغییرات موجودی و وضعیت داخل یک تراکنش دیتابیس انجام می‌شوند.
  */
 function processCallback(authority, result) {
   const db = getDb();
@@ -107,7 +107,7 @@ function processCallback(authority, result) {
     };
   }
 
-  // پرداخت موفق: تأیید سمت سرور (در درگاه واقعی، استعلام از API درگاه اینجا انجام می‌شود)
+  // پرداخت موفق: سمت سرور تأیید می‌کنم (در درگاه واقعی، استعلام به API درگاه اینجا می‌رود)
   const referenceId = paymentModel.newReferenceId();
   let outcome;
   try {
@@ -122,7 +122,7 @@ function processCallback(authority, result) {
     const txResult = run();
     outcome = txResult.already ? 'already-processed' : 'success';
   } catch (error) {
-    // اگر نهایی‌سازی به هر دلیل شکست خورد، پرداخت را ناموفق ثبت و رزرو را آزاد می‌کنیم.
+    // اگر نهایی‌سازی شکست خورد، پرداخت را ناموفق می‌کنم و رزرو را آزاد می‌کنم.
     const recover = db.transaction(() => {
       paymentModel.markStatus(payment.id, 'failed');
       orderModel.releaseReservationTx(db, payment.order_id);

@@ -1,4 +1,4 @@
-/* Admin login */
+/* ورود مدیر */
 (function () {
   'use strict';
   const P = window.PenStore;

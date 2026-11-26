@@ -1,4 +1,4 @@
-/* Sandbox payment gateway (standalone) */
+/* درگاه پرداخت آزمایشی */
 (function () {
   'use strict';
   const P = window.PenStore;

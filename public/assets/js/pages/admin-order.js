@@ -1,4 +1,4 @@
-/* Admin order detail + status change */
+/* جزئیات سفارش و تغییر وضعیت */
 (function () {
   'use strict';
   const A = window.Admin;

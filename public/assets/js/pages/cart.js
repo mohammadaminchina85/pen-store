@@ -1,4 +1,4 @@
-/* Cart page */
+/* صفحه سبد خرید */
 (function () {
   'use strict';
   const P = window.PenStore;

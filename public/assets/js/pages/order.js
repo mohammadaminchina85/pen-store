@@ -1,4 +1,4 @@
-/* Order detail + tracking */
+/* جزئیات و پیگیری سفارش */
 (function () {
   'use strict';
   const P = window.PenStore;

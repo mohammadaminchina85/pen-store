@@ -49,7 +49,7 @@ async function register(req, payload) {
 async function login(req, payload) {
   const user = userModel.findByIdentifier(payload.identifier);
   if (!user) {
-    // پیام یکسان برای جلوگیری از افشای وجود یا نبود حساب
+    // پیام یکسان بدهیم تا مهاجم نفهمد کاربر وجود دارد یا نه
     throw errors.unauthorized('ایمیل/شماره موبایل یا رمز عبور نادرست است.', 'INVALID_CREDENTIALS');
   }
   const valid = await bcrypt.compare(payload.password, user.password_hash);

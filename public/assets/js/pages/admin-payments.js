@@ -1,4 +1,4 @@
-/* Admin payments */
+/* گزارش پرداخت‌ها */
 (function () {
   'use strict';
   const A = window.Admin;

@@ -1,8 +1,8 @@
 const session = require('express-session');
 
 /**
- * Session store مبتنی بر SQLite.
- * با این کار نشست‌ها با ری‌استارت سرور از بین نمی‌روند و MemoryStore استفاده نمی‌شود.
+ * Session Store روی SQLite.
+ * با این کار نشست‌ها با ری‌استارت سرور پاک نمی‌شوند، مثل MemoryStore.
  */
 class SqliteSessionStore extends session.Store {
   constructor(db) {

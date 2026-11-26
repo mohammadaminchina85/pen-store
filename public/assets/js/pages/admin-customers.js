@@ -1,4 +1,4 @@
-/* Admin customers */
+/* فهرست مشتریان در پنل */
 (function () {
   'use strict';
   const A = window.Admin;

@@ -1,4 +1,4 @@
-/* Admin product create/edit */
+/* ساخت و ویرایش محصول */
 (function () {
   'use strict';
   const A = window.Admin;

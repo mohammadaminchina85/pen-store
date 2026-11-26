@@ -183,7 +183,7 @@ function count(userId, sessionId) {
     .get(cart.id).count;
 }
 
-/** ادغام سبد مهمان در سبد کاربر پس از ورود */
+/** وقتی کاربر لاگین می‌کند، سبد مهمان را به سبد کاربر منتقل می‌کنم. */
 function mergeGuestCart(sessionId, userId) {
   const db = getDb();
   if (!sessionId || !userId) return;
@@ -215,7 +215,7 @@ function mergeGuestCart(sessionId, userId) {
           guestOptions.map((option) => option.option_value_id)
         );
       } catch {
-        // اگر گزینه‌های محصول پس از افزودن به سبد تغییر کرده باشند، این قلم حذف می‌شود.
+        // اگر گزینه‌های محصول بعد از افزودن به سبد عوض شده باشند، قلم را رد می‌کنم.
         continue;
       }
 

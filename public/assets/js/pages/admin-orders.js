@@ -1,4 +1,4 @@
-/* Admin orders list */
+/* فهرست سفارش‌های مدیریت */
 (function () {
   'use strict';
   const A = window.Admin;

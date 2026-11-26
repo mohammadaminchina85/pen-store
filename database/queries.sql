@@ -1,14 +1,14 @@
 -- ============================================================
--- PEN STORE — مجموعه پرس‌وجوهای نمونه (SQLite)
--- هر پرس‌وجو با یک خط «name:» شروع می‌شود و توسط
--- scripts/run-queries.js اجرا و مستند می‌شود.
+-- PEN STORE — ۲۴ کوئری نمونه (SQLite)
+-- هر کوئری با خط «name:» شروع می‌شود و scripts/run-queries.js
+-- آن را اجرا و مستند می‌کند.
 -- اجرا: npm run db:queries
 -- خروجی مارک‌داون: npm run db:queries -- --markdown
 -- ============================================================
 
 -- name: q01-active-products
 -- title: محصولات فعال به ترتیب قیمت
--- description: SELECT، WHERE و ORDER BY — فهرست محصولات قابل فروش همراه با موجودی قابل سفارش.
+-- description: محصولات قابل فروش را با موجودی قابل سفارش نشان می‌دهد؛ ساده‌ترین حالت SELECT و WHERE و ORDER BY.
 SELECT id,
        name,
        brand,
@@ -22,7 +22,7 @@ ORDER BY price DESC;
 
 -- name: q02-product-search
 -- title: جستجوی محصول با LIKE
--- description: جستجوی بخشی از نام یا برند با LIKE و مرتب‌سازی نتیجه.
+-- description: دنبال بخشی از نام یا برند می‌گردد؛ همان کاری که جستجوی فروشگاه انجام می‌دهد.
 SELECT id, name, brand, price
 FROM products
 WHERE name LIKE '%پارکر%' OR brand LIKE '%پارکر%'
@@ -30,7 +30,7 @@ ORDER BY price ASC;
 
 -- name: q03-price-range
 -- title: محصولات در بازه قیمتی
--- description: استفاده از BETWEEN برای محدود کردن قیمت و ORDER BY برای مرتب‌سازی.
+-- description: فیلتر بازه قیمت با BETWEEN؛ نتیجه از ارزان به گران مرتب می‌شود.
 SELECT name, brand, price
 FROM products
 WHERE price BETWEEN 100000 AND 600000
@@ -38,7 +38,7 @@ ORDER BY price ASC;
 
 -- name: q04-distinct-brands
 -- title: برندهای متمایز
--- description: استفاده از DISTINCT برای حذف برندهای تکراری.
+-- description: برندهای تکراری را با DISTINCT حذف می‌کند تا فهرست تمیزی از برندها بماند.
 SELECT DISTINCT brand
 FROM products
 WHERE brand IS NOT NULL AND brand <> ''
@@ -46,7 +46,7 @@ ORDER BY brand ASC;
 
 -- name: q05-category-stats
 -- title: آمار هر دسته‌بندی
--- description: GROUP BY همراه با COUNT، AVG، MIN، MAX و HAVING.
+-- description: تعداد، میانگین، کمترین و بیشترین قیمت هر دسته را با GROUP BY و HAVING حساب می‌کند.
 SELECT c.name AS category,
        COUNT(p.id) AS product_count,
        ROUND(AVG(p.price), 0) AS avg_price,
@@ -60,7 +60,7 @@ ORDER BY product_count DESC, category ASC;
 
 -- name: q06-products-with-category
 -- title: محصولات همراه با دسته‌بندی
--- description: JOIN بین products و categories و مرتب‌سازی دو ستونی.
+-- description: نام دسته را با JOIN به محصولات می‌چسباند و اول بر اساس دسته، بعد قیمت مرتب می‌کند.
 SELECT p.id, p.name, c.name AS category, p.price, p.stock
 FROM products p
 JOIN categories c ON c.id = p.category_id
@@ -69,7 +69,7 @@ ORDER BY c.name ASC, p.price DESC;
 
 -- name: q07-categories-left-join
 -- title: همه دسته‌ها حتی بدون محصول
--- description: LEFT JOIN برای نمایش دسته‌های بدون محصول با تعداد صفر.
+-- description: LEFT JOIN باعث می‌شود دسته‌های خالی هم با تعداد صفر در گزارش بیایند.
 SELECT c.id,
        c.name AS category,
        COUNT(p.id) AS product_count
@@ -80,7 +80,7 @@ ORDER BY product_count DESC, c.id ASC;
 
 -- name: q08-paid-revenue
 -- title: مجموع درآمد پرداخت‌شده
--- description: COUNT و SUM روی سفارش‌های با وضعیت پرداخت paid.
+-- description: فقط سفارش‌های paid را جمع می‌زند و تعداد، مجموع و میانگین مبلغ را می‌دهد.
 SELECT COUNT(*) AS paid_orders,
        SUM(final_amount) AS revenue,
        ROUND(AVG(final_amount), 0) AS avg_order_amount
@@ -89,7 +89,7 @@ WHERE payment_status = 'paid';
 
 -- name: q09-customer-orders
 -- title: سفارش‌ها و مجموع خرید هر مشتری
--- description: LEFT JOIN کاربران و سفارش‌ها با COUNT و SUM؛ مشتری بدون سفارش هم نمایش داده می‌شود.
+-- description: با LEFT JOIN مشتری بدون سفارش هم در نتیجه می‌ماند؛ COALESCE هم جمع خالی را صفر می‌کند.
 SELECT u.id,
        u.first_name || ' ' || u.last_name AS customer,
        u.email,
@@ -103,7 +103,7 @@ ORDER BY total_amount DESC, customer ASC;
 
 -- name: q10-top-products
 -- title: پرفروش‌ترین محصولات
--- description: JOIN سه‌جدولی و GROUP BY با SUM برای محاسبه تعداد فروش و مبلغ.
+-- description: اقلام سفارش را به محصول و سفارش وصل می‌کند و فقط فروش پرداخت‌شده را می‌شمارد.
 SELECT p.id,
        p.name,
        SUM(oi.quantity) AS sold_quantity,
@@ -118,7 +118,7 @@ LIMIT 5;
 
 -- name: q11-contacts-union
 -- title: فهرست تماس مشتریان و مدیران
--- description: UNION بین دو SELECT برای ساخت یک فهرست تماس یکتا.
+-- description: دو SELECT را با UNION یکی می‌کند تا فهرست تماس یکتا بسازد.
 SELECT email AS contact, 'customer' AS role
 FROM users
 WHERE role = 'customer'
@@ -130,7 +130,7 @@ ORDER BY role ASC, contact ASC;
 
 -- name: q12-low-stock
 -- title: محصولات کم‌موجود و ناموجود
--- description: استفاده از ویو v_product_stock و WHERE روی ستون محاسبه‌شده available.
+-- description: از ویو v_product_stock می‌خواند و محصولاتی را می‌آورد که موجودی قابل فروششان پنج یا کمتر است.
 SELECT id, name, category_name, stock, reserved, available
 FROM v_product_stock
 WHERE available <= 5
@@ -138,7 +138,7 @@ ORDER BY available ASC, name ASC;
 
 -- name: q13-pending-orders
 -- title: سفارش‌های در انتظار پرداخت
--- description: WHERE روی وضعیت سفارش و ORDER BY تاریخ نزولی.
+-- description: سفارش‌های pending_payment را از جدید به قدیم نشان می‌دهد؛ برای پیگیری سفارش‌های رها شده.
 SELECT order_number,
        recipient_name,
        phone,
@@ -150,7 +150,7 @@ ORDER BY created_at DESC, id DESC;
 
 -- name: q14-daily-revenue
 -- title: درآمد روزانه
--- description: GROUP BY روی date(created_at) همراه با COUNT و SUM.
+-- description: تاریخ را با date() به روز تبدیل می‌کند و درآمد هر روز را جدا جمع می‌زند.
 SELECT date(created_at) AS day,
        COUNT(*) AS order_count,
        SUM(final_amount) AS revenue
@@ -161,7 +161,7 @@ ORDER BY day DESC;
 
 -- name: q15-customers-without-orders
 -- title: مشتریان بدون سفارش
--- description: LEFT JOIN و IS NULL برای یافتن ردیف‌های بدون تطابق.
+-- description: LEFT JOIN و IS NULL دقیقاً همان ردیف‌هایی را پیدا می‌کند که در orders تطابقی ندارند.
 SELECT u.id,
        u.first_name || ' ' || u.last_name AS customer,
        u.email,
@@ -173,7 +173,7 @@ ORDER BY u.created_at DESC;
 
 -- name: q16-order-status-breakdown
 -- title: توزیع وضعیت سفارش‌ها
--- description: GROUP BY و HAVING برای شمارش سفارش‌ها در هر وضعیت.
+-- description: تعداد و مبلغ سفارش‌ها را به تفکیک وضعیت گروه می‌کند.
 SELECT status,
        COUNT(*) AS order_count,
        SUM(final_amount) AS total_amount
@@ -184,7 +184,7 @@ ORDER BY order_count DESC;
 
 -- name: q17-payment-list
 -- title: تراکنش‌های نهایی‌شده
--- description: JOIN پرداخت و سفارش و فیلتر با IN؛ نمایش شناسه تراکنش و کد پیگیری.
+-- description: پرداخت‌های paid و failed و cancelled را با سفارششان نشان می‌دهد؛ reference_id خالی با «—» جایگزین می‌شود.
 SELECT p.id,
        p.authority,
        o.order_number,
@@ -199,7 +199,7 @@ ORDER BY p.id DESC;
 
 -- name: q18-active-carts
 -- title: سبدهای خرید غیرخالی
--- description: LEFT JOIN سه‌جدولی، GROUP BY و HAVING برای یافتن سبدهای دارای کالا.
+-- description: تعداد ردیف و مجموع تعداد اقلام هر سبد را حساب می‌کند و سبدهای خالی را با HAVING کنار می‌گذارد.
 SELECT c.id AS cart_id,
        COALESCE(u.email, c.session_id) AS owner,
        COUNT(ci.id) AS item_rows,
@@ -213,7 +213,7 @@ ORDER BY total_quantity DESC;
 
 -- name: q19-order-items-detail
 -- title: جزئیات اقلام سفارش‌ها
--- description: JOIN سفارش و اقلام آن؛ قیمت و نام تاریخی حفظ‌شده در order_items.
+-- description: نام و قیمت هر قلم را از خود order_items می‌خواند، نه از محصول فعلی؛ همان Snapshot تاریخی.
 SELECT o.order_number,
        oi.product_name,
        oi.unit_price,
@@ -226,7 +226,7 @@ LIMIT 20;
 
 -- name: q20-paid-vs-cancelled
 -- title: مقایسه سفارش‌های پرداخت‌شده و لغوشده
--- description: UNION ALL بین دو گروه سفارش برای گزارش مقایسه‌ای.
+-- description: دو گروه را با UNION ALL کنار هم می‌گذارد تا مقایسه مبلغشان راحت باشد.
 SELECT order_number, 'پرداخت‌شده' AS state, final_amount
 FROM orders
 WHERE payment_status = 'paid'
@@ -238,7 +238,7 @@ ORDER BY final_amount DESC;
 
 -- name: q21-above-average-price
 -- title: محصولات گران‌تر از میانگین
--- description: زیرپرس‌وجوی اسکالر (Subquery) برای مقایسه قیمت با میانگین کل.
+-- description: قیمت هر محصول را با میانگین کل محصولات مقایسه می‌کند؛ یک زیرکوئری اسکالر ساده.
 SELECT name, brand, price
 FROM products
 WHERE price > (SELECT AVG(price) FROM products)
@@ -246,7 +246,7 @@ ORDER BY price DESC;
 
 -- name: q22-orders-with-history
 -- title: سفارش‌های دارای تاریخچه وضعیت
--- description: EXISTS برای یافتن سفارش‌هایی که حداقل یک رکورد تاریخچه دارند.
+-- description: با EXISTS فقط سفارش‌هایی می‌آید که حداقل یک رکورد در order_status_history دارند.
 SELECT o.order_number, o.status, o.final_amount
 FROM orders o
 WHERE EXISTS (
@@ -256,7 +256,7 @@ ORDER BY o.id DESC;
 
 -- name: q23-product-options
 -- title: گزینه‌های سفارشی‌سازی محصولات
--- description: JOIN چندجدولی بین محصول، گروه گزینه و مقدارها؛ GROUP_CONCAT و MIN/MAX برای خلاصه اختلاف قیمت.
+-- description: گروه‌های رنگ هر محصول را با مقدارهایشان جمع می‌کند و بازه اختلاف قیمت را نشان می‌دهد.
 SELECT p.name AS product,
        po.name AS option_group,
        po.kind,
@@ -273,7 +273,7 @@ ORDER BY p.name, po.sort_order;
 
 -- name: q24-order-option-snapshot
 -- title: Snapshot گزینه‌ها در سفارش‌ها
--- description: JOIN سه‌جدولی برای نمایش گزینه‌های ثبت‌شده در اقلام سفارش و اختلاف قیمت تاریخی.
+-- description: گزینه‌هایی را که موقع خرید ثبت شده‌اند نشان می‌دهد؛ حتی اگر محصول بعداً عوض شده باشد.
 SELECT o.order_number,
        oi.product_name,
        oio.option_name,

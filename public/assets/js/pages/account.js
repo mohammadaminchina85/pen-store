@@ -1,4 +1,4 @@
-/* Account page */
+/* صفحه حساب کاربری */
 (function () {
   'use strict';
   const P = window.PenStore;

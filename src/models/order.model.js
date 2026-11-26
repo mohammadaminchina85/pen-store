@@ -17,7 +17,7 @@ function addHistory(db, orderId, status, note = '') {
   ).run(orderId, status, note);
 }
 
-/** آزادسازی رزرو موجودی؛ فقط اگر رزرو فعال باشد. */
+/** رزرو را آزاد می‌کند؛ فقط اگر stock_reserved = 1 باشد. */
 function releaseReservationTx(db, orderId) {
   const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId);
   if (!order || order.stock_reserved !== 1) return false;
@@ -30,7 +30,7 @@ function releaseReservationTx(db, orderId) {
   return true;
 }
 
-/** رزرو مجدد موجودی برای تلاش دوباره پرداخت. */
+/** برای تلاش دوباره پرداخت، موجودی را دوباره رزرو می‌کنم. */
 function reserveStockTx(db, orderId) {
   const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId);
   if (!order) throw errors.notFound('سفارش یافت نشد.');

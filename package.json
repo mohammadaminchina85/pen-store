@@ -22,8 +22,11 @@
     "university-project",
     "persian"
   ],
-  "author": "PEN STORE Team",
+  "author": "PEN STORE",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "better-sqlite3": "^12.4.1",

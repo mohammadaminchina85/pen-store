@@ -1,4 +1,4 @@
-/* Admin products list */
+/* فهرست محصولات مدیریت */
 (function () {
   'use strict';
   const A = window.Admin;
