@@ -12,7 +12,9 @@
   const OPTION_KIND_LABELS = {
     body_color: 'رنگ بدنه',
     ink_color: 'رنگ جوهر',
+    page_count: 'تعداد برگ',
   };
+  const OPTION_KIND_ORDER = ['body_color', 'ink_color', 'page_count'];
   let optionGroups = [];
 
   function normalizeOptionsFromProduct() {
@@ -45,18 +47,21 @@
         values: [...groupEl.querySelectorAll('[data-value]')].map((valueEl) => ({
           label: (valueEl.querySelector('[data-field="label"]').value || '').trim(),
           value: (valueEl.querySelector('[data-field="value"]').value || '').trim(),
-          colorHex: (valueEl.querySelector('[data-field="colorHex"]').value || '').trim(),
+          colorHex: (valueEl.querySelector('[data-field="colorHex"]')?.value || '').trim(),
           priceDelta: Number(valueEl.querySelector('[data-field="priceDelta"]').value) || 0,
         })),
       };
     });
   }
 
-  function optionValueTemplate(value, groupIndex, valueIndex) {
-    return `<div class="admin-option-value" data-value data-index="${valueIndex}">
-      <input class="input" data-field="label" maxlength="40" placeholder="برچسب؛ مثلاً مشکی" value="${A.escapeHtml(value.label)}" aria-label="برچسب مقدار">
-      <input class="input ltr" data-field="value" maxlength="60" placeholder="slug؛ اختیاری" value="${A.escapeHtml(value.value)}" aria-label="شناسه مقدار">
-      <input class="input ltr" data-field="colorHex" maxlength="7" placeholder="#1b1b1b" value="${A.escapeHtml(value.colorHex)}" aria-label="کد رنگ">
+  function optionValueTemplate(value, groupIndex, valueIndex, groupKind) {
+    const isColor = groupKind === 'body_color' || groupKind === 'ink_color';
+    const labelPlaceholder = groupKind === 'page_count' ? 'برچسب؛ مثلاً ۸۰ برگ' : 'برچسب؛ مثلاً مشکی';
+    const valuePlaceholder = groupKind === 'page_count' ? 'slug؛ مثلاً 80' : 'slug؛ اختیاری';
+    return `<div class="admin-option-value ${isColor ? '' : 'admin-option-value--no-color'}" data-value data-index="${valueIndex}">
+      <input class="input" data-field="label" maxlength="40" placeholder="${labelPlaceholder}" value="${A.escapeHtml(value.label)}" aria-label="برچسب مقدار">
+      <input class="input ltr" data-field="value" maxlength="60" placeholder="${valuePlaceholder}" value="${A.escapeHtml(value.value)}" aria-label="شناسه مقدار">
+      ${isColor ? `<input class="input ltr" data-field="colorHex" maxlength="7" placeholder="#1b1b1b" value="${A.escapeHtml(value.colorHex)}" aria-label="کد رنگ">` : ''}
       <input class="input" type="number" min="0" step="1000" data-field="priceDelta" placeholder="اختلاف قیمت" value="${Number(value.priceDelta) || 0}" aria-label="اختلاف قیمت">
       <button class="admin-option-value__remove" type="button" data-remove-value="${groupIndex}:${valueIndex}" aria-label="حذف مقدار">×</button>
     </div>`;
@@ -76,7 +81,7 @@
         <button class="btn btn--ghost btn--sm" type="button" data-remove-group="${groupIndex}">حذف گروه</button>
       </div>
       <div class="admin-option-values">
-        ${(group.values || []).map((value, valueIndex) => optionValueTemplate(value, groupIndex, valueIndex)).join('')}
+        ${(group.values || []).map((value, valueIndex) => optionValueTemplate(value, groupIndex, valueIndex, group.kind)).join('')}
       </div>
       <button class="btn btn--ghost btn--sm admin-option-group__add" type="button" data-add-value="${groupIndex}">افزودن مقدار</button>
     </div>`;
@@ -86,7 +91,7 @@
     const box = $('#options-editor');
     if (!box) return;
     if (!optionGroups.length) {
-      box.innerHTML = '<div class="admin-options__empty">هنوز گزینه‌ای تعریف نشده است. این محصول بدون انتخاب رنگ فروخته می‌شود.</div>';
+      box.innerHTML = '<div class="admin-options__empty">هنوز گزینه‌ای تعریف نشده است. این محصول بدون گزینه سفارشی فروخته می‌شود.</div>';
       return;
     }
     box.innerHTML = optionGroups.map((group, index) => optionGroupTemplate(group, index)).join('');
@@ -94,12 +99,12 @@
 
   function addOptionGroup() {
     optionGroups = readOptionGroups();
-    if (optionGroups.length >= 2) {
-      A.toast('فقط یک گروه رنگ بدنه و یک گروه رنگ جوهر برای هر محصول مجاز است.', 'error');
+    if (optionGroups.length >= OPTION_KIND_ORDER.length) {
+      A.toast('حداکثر یک گروه رنگ بدنه، یک گروه رنگ جوهر و یک گروه تعداد برگ برای هر محصول مجاز است.', 'error');
       return;
     }
     const usedKinds = new Set(optionGroups.map((group) => group.kind));
-    const kind = usedKinds.has('body_color') ? 'ink_color' : 'body_color';
+    const kind = OPTION_KIND_ORDER.find((item) => !usedKinds.has(item));
     optionGroups.push({
       name: OPTION_KIND_LABELS[kind],
       slug: '',

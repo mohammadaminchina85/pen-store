@@ -119,8 +119,8 @@ const productOptionSchema = z.object({
     .regex(/^[\p{L}\p{N}-]*$/u, 'نامک گزینه فقط می‌تواند شامل حروف، اعداد و خط تیره باشد.')
     .optional()
     .default(''),
-  kind: z.enum(['body_color', 'ink_color'], {
-    errorMap: () => ({ message: 'نوع گزینه باید رنگ بدنه یا رنگ جوهر باشد.' }),
+  kind: z.enum(['body_color', 'ink_color', 'page_count'], {
+    errorMap: () => ({ message: 'نوع گزینه باید رنگ بدنه، رنگ جوهر یا تعداد برگ باشد.' }),
   }),
   isRequired: z.boolean().optional().default(true),
   values: z.array(optionValueSchema).min(1, 'هر گروه گزینه باید حداقل یک مقدار داشته باشد.').max(12),
@@ -130,7 +130,7 @@ const productOptionsSchema = z
   .array(productOptionSchema)
   .max(4, 'حداکثر ۴ گروه گزینه برای هر محصول مجاز است.')
   .refine((items) => new Set(items.map((item) => item.kind)).size === items.length, {
-    message: 'هر نوع گزینه (رنگ بدنه / رنگ جوهر) فقط یک بار قابل تعریف است.',
+    message: 'هر نوع گزینه (رنگ بدنه / رنگ جوهر / تعداد برگ) فقط یک بار قابل تعریف است.',
   });
 
 const adminProductSchema = z.object({

@@ -137,7 +137,7 @@
       titleEl.textContent = `نتایج جستجو برای «${state.q}»`;
       subtitleEl.textContent = 'محصولات یافت‌شده را بر اساس قیمت یا محبوبیت مرتب کنید.';
     } else {
-      titleEl.textContent = 'فروشگاه قلم و خودکار';
+      titleEl.textContent = 'فروشگاه قلم، خودکار و دفتر';
       subtitleEl.textContent = 'مجموعه‌ای منتخب از خودکارهای روزمره، قلم‌های جوهر، ست‌های هدیه و خودکارهای تبلیغاتی.';
     }
     document.title = `${titleEl.textContent} | پن استور`;

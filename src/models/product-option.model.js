@@ -3,7 +3,7 @@ const { errors } = require('../utils/errors');
 const { slugify } = require('../utils/helpers');
 
 /**
- * گزینه‌های سفارشی‌سازی: رنگ بدنه و رنگ جوهر.
+ * گزینه‌های سفارشی‌سازی: رنگ بدنه، رنگ جوهر و تعداد برگ.
  * - product_options: گروه گزینه برای هر محصول
  * - product_option_values: مقدارهای هر گروه با اختلاف قیمت
  * - cart_item_options: انتخاب مشتری در سبد

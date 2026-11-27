@@ -195,7 +195,7 @@
           <img class="brand__mark" src="/assets/logo.svg" alt="" width="42" height="42">
           <span class="brand__text">
             <span class="brand__name">PEN STORE</span>
-            <span class="brand__sub">بوتیک قلم و خودکار</span>
+            <span class="brand__sub">بوتیک قلم، خودکار و دفتر</span>
           </span>
         </a>
         <nav class="main-nav" aria-label="ناوبری اصلی">
@@ -203,6 +203,7 @@
           <a class="main-nav__link${isActive('/shop')}" href="/shop.html">فروشگاه</a>
           <a class="main-nav__link" href="/shop.html?category=luxury">قلم لوکس</a>
           <a class="main-nav__link" href="/shop.html?category=classic">قلم جوهر</a>
+          <a class="main-nav__link" href="/shop.html?category=notebooks">دفتر</a>
           <a class="main-nav__link" href="/shop.html?category=promotional">تبلیغاتی</a>
           <a class="main-nav__link" href="/#about">درباره ما</a>
         </nav>
@@ -220,7 +221,7 @@
         <div class="container">
           <form action="/shop.html" method="get" role="search">
             <span style="color:var(--muted-2);display:inline-flex">${icon('search')}</span>
-            <input type="search" name="q" placeholder="نام قلم، برند یا دسته‌بندی را جستجو کنید…" aria-label="جستجوی محصولات" autocomplete="off">
+            <input type="search" name="q" placeholder="نام قلم، دفتر، برند یا دسته‌بندی را جستجو کنید…" aria-label="جستجوی محصولات" autocomplete="off">
             <button class="btn btn--sm" type="submit">جستجو</button>
           </form>
           <div class="search-panel__hint">
@@ -229,6 +230,7 @@
             <a href="/shop.html?q=لامی">لامی</a>
             <a href="/shop.html?q=واترمن">واترمن</a>
             <a href="/shop.html?category=classic">قلم جوهر</a>
+            <a href="/shop.html?category=notebooks">دفتر</a>
           </div>
         </div>
       </div>
@@ -244,11 +246,11 @@
               <img class="brand__mark" src="/assets/logo.svg" alt="" width="42" height="42">
               <span class="brand__text">
                 <span class="brand__name">PEN STORE</span>
-                <span class="brand__sub">بوتیک قلم و خودکار</span>
+                <span class="brand__sub">بوتیک قلم، خودکار و دفتر</span>
               </span>
             </a>
             <p class="footer__about">
-              پن استور مجموعه‌ای منتخب از خودکار، قلم جوهر و ست‌های هدیه از برندهای شناخته‌شده است؛
+              پن استور مجموعه‌ای منتخب از خودکار، قلم جوهر، دفتر یادداشت و ست‌های هدیه از برندهای شناخته‌شده است؛
               با تأکید بر اصالت کالا، تجربه خرید ساده و بسته‌بندی شایسته. این فروشگاه یک پروژه
               دانشگاهی درس پایگاه داده است.
             </p>
@@ -264,6 +266,7 @@
               <a href="/shop.html?category=everyday">خودکار روزمره</a>
               <a href="/shop.html?category=luxury">قلم لوکس و هدیه</a>
               <a href="/shop.html?category=classic">قلم کلاسیک و جوهر</a>
+              <a href="/shop.html?category=notebooks">دفتر و دفترچه</a>
               <a href="/shop.html?category=colorful">رنگی و فانتزی</a>
             </div>
           </div>

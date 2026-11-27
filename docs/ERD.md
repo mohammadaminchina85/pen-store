@@ -73,7 +73,7 @@ erDiagram
         INTEGER product_id FK
         TEXT name
         TEXT slug "UK با product_id"
-        TEXT kind "body_color | ink_color"
+        TEXT kind "body_color | ink_color | page_count"
         INTEGER is_required
         INTEGER sort_order
     }
@@ -197,7 +197,7 @@ erDiagram
 | `users` → `orders` | یک‌به‌چند | هر کاربر می‌تواند چند سفارش ثبت کند |
 | `categories` → `products` | یک‌به‌چند | هر محصول دقیقاً یک دسته دارد |
 | `products` → `product_images` | یک‌به‌چند | هر محصول چند تصویر گالری دارد |
-| `products` → `product_options` | یک‌به‌چند | هر محصول می‌تواند چند گروه گزینه (رنگ بدنه/جوهر) داشته باشد |
+| `products` → `product_options` | یک‌به‌چند | هر محصول می‌تواند چند گروه گزینه (رنگ بدنه/جوهر/تعداد برگ) داشته باشد |
 | `product_options` → `product_option_values` | یک‌به‌چند اجباری | هر گروه گزینه حداقل یک مقدار دارد |
 | `carts` → `cart_items` | یک‌به‌چند | هر سبد چند قلم دارد |
 | `products` → `cart_items` | یک‌به‌چند | یک محصول در چند سبد می‌تواند باشد |

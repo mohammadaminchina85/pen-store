@@ -63,8 +63,9 @@
     const label = value ? value.label : 'بدون ترجیح';
     const hex = value && value.color_hex ? value.color_hex : '';
     const delta = value ? Number(value.price_delta) || 0 : 0;
+    const countClass = option.kind === 'page_count' ? 'option-swatch--count' : '';
     return `
-      <label class="option-swatch ${checked ? 'is-selected' : ''} ${value ? '' : 'option-swatch--none'}" style="--swatch:${P.escapeHtml(hex || '#d9d2c3')}">
+      <label class="option-swatch ${countClass} ${checked ? 'is-selected' : ''} ${value ? '' : 'option-swatch--none'}" style="--swatch:${P.escapeHtml(hex || '#d9d2c3')}">
         <input class="option-swatch__input" type="radio" name="product-option-${option.id}" value="${value ? value.id : ''}" ${checked ? 'checked' : ''}>
         ${value && hex ? '<span class="option-swatch__dot" aria-hidden="true"></span>' : ''}
         <span class="option-swatch__text">
@@ -145,6 +146,20 @@
   function renderInfo() {
     const available = Number(product.available != null ? product.available : product.stock - product.reserved);
     const out = available <= 0;
+    const specs = [];
+    if (product.material) specs.push({ label: 'جنس بدنه', value: product.material });
+    if (product.ink_color) specs.push({ label: 'رنگ جوهر', value: product.ink_color });
+    if (product.tip_size) specs.push({ label: 'سایز نوک', value: product.tip_size });
+    specs.push({
+      label: 'ضمانت',
+      value: product.warranty_months ? `${P.toFa(product.warranty_months)} ماه` : 'ندارد',
+    });
+    const specItems = specs
+      .map(
+        (item) =>
+          `<div class="product-specs__item"><span>${item.label}</span><strong>${P.escapeHtml(item.value)}</strong></div>`
+      )
+      .join('');
     const info = document.getElementById('product-info');
     info.innerHTML = `
       <div class="product-info__brand">
@@ -170,10 +185,7 @@
       <p class="product-info__desc">${P.escapeHtml(product.description)}</p>
       ${renderOptionsHTML()}
       <div class="product-specs">
-        <div class="product-specs__item"><span>جنس بدنه</span><strong>${P.escapeHtml(product.material || '—')}</strong></div>
-        <div class="product-specs__item"><span>رنگ جوهر</span><strong>${P.escapeHtml(product.ink_color || '—')}</strong></div>
-        <div class="product-specs__item"><span>سایز نوک</span><strong>${P.escapeHtml(product.tip_size || '—')}</strong></div>
-        <div class="product-specs__item"><span>ضمانت</span><strong>${product.warranty_months ? `${P.toFa(product.warranty_months)} ماه` : 'ندارد'}</strong></div>
+        ${specItems}
       </div>
       <div class="buy-box">
         <div class="buy-box__row">
@@ -224,8 +236,8 @@
           <tr><td style="padding:10px 0;color:var(--muted);width:40%">برند</td><td style="padding:10px 0;font-weight:600">${P.escapeHtml(product.brand || '—')}</td></tr>
           <tr><td style="padding:10px 0;color:var(--muted)">دسته‌بندی</td><td style="padding:10px 0;font-weight:600">${P.escapeHtml(product.category_name)}</td></tr>
           <tr><td style="padding:10px 0;color:var(--muted)">جنس بدنه</td><td style="padding:10px 0;font-weight:600">${P.escapeHtml(product.material || '—')}</td></tr>
-          <tr><td style="padding:10px 0;color:var(--muted)">رنگ جوهر</td><td style="padding:10px 0;font-weight:600">${P.escapeHtml(product.ink_color || '—')}</td></tr>
-          <tr><td style="padding:10px 0;color:var(--muted)">سایز نوک</td><td style="padding:10px 0;font-weight:600">${P.escapeHtml(product.tip_size || '—')}</td></tr>
+          ${product.ink_color ? `<tr><td style="padding:10px 0;color:var(--muted)">رنگ جوهر</td><td style="padding:10px 0;font-weight:600">${P.escapeHtml(product.ink_color)}</td></tr>` : ''}
+          ${product.tip_size ? `<tr><td style="padding:10px 0;color:var(--muted)">سایز نوک</td><td style="padding:10px 0;font-weight:600">${P.escapeHtml(product.tip_size)}</td></tr>` : ''}
           ${(product.options || [])
             .map(
               (option) =>

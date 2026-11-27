@@ -8,6 +8,7 @@
     classic: '/assets/images/categories/classic.webp',
     colorful: '/assets/images/categories/colorful.webp',
     promotional: '/assets/images/categories/promotional.webp',
+    notebooks: '/assets/images/categories/notebooks.webp',
   };
 
   function categoryCard(category) {

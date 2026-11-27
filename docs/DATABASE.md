@@ -120,7 +120,7 @@
 | `product_id` | INTEGER | NOT NULL, FK → products, ON DELETE CASCADE | محصول |
 | `name` | TEXT | NOT NULL | نام نمایشی گروه؛ مثلاً «رنگ بدنه» |
 | `slug` | TEXT | NOT NULL, UNIQUE با محصول | نامک گروه |
-| `kind` | TEXT | NOT NULL, CHECK | `body_color` یا `ink_color` |
+| `kind` | TEXT | NOT NULL, CHECK | `body_color`، `ink_color` یا `page_count` |
 | `is_required` | INTEGER | NOT NULL, DEFAULT 1, CHECK 0/1 | انتخاب الزامی است؟ |
 | `sort_order` | INTEGER | NOT NULL, DEFAULT 0 | ترتیب نمایش |
 
@@ -134,7 +134,7 @@
 | `option_id` | INTEGER | NOT NULL, FK → product_options, ON DELETE CASCADE | گروه گزینه |
 | `label` | TEXT | NOT NULL | برچسب نمایشی؛ مثلاً «سرمه‌ای-طلایی» |
 | `value` | TEXT | NOT NULL, UNIQUE با گروه | شناسه پایدار مقدار |
-| `color_hex` | TEXT | nullable | کد رنگ برای سواچ |
+| `color_hex` | TEXT | nullable | کد رنگ برای سواچ؛ فقط گروه‌های رنگی |
 | `price_delta` | INTEGER | NOT NULL, DEFAULT 0, CHECK ≥ 0 | اختلاف قیمت با قیمت پایه |
 | `is_active` | INTEGER | NOT NULL, DEFAULT 1, CHECK 0/1 | قابل انتخاب بودن |
 | `sort_order` | INTEGER | NOT NULL, DEFAULT 0 | ترتیب نمایش |
@@ -421,9 +421,9 @@ FROM products p JOIN categories c ON c.id = p.category_id;
 ## ۱۰. داده‌های نمونه
 
 - ۲ کاربر: مدیر و مشتری نمایشی
-- ۵ دسته‌بندی: روزمره، لوکس، کلاسیک/قلم، رنگی و فانتزی، تبلیغاتی
-- ۲۰ محصول با قیمت ۹۵٬۰۰۰ تا ۱۲٬۵۰۰٬۰۰۰ تومان
-- ۱۱ گروه گزینه و ۲۹ مقدار رنگ برای ۸ محصول
+- ۶ دسته‌بندی: روزمره، لوکس، کلاسیک/قلم، رنگی و فانتزی، تبلیغاتی، دفتر و دفترچه
+- ۲۵ محصول با قیمت ۹۵٬۰۰۰ تا ۱۲٬۵۰۰٬۰۰۰ تومان
+- ۱۶ گروه گزینه و ۴۹ مقدار برای ۱۳ محصول؛ شامل رنگ بدنه، رنگ جوهر و تعداد برگ
 - ۳ سفارش نمایشی برای پر کردن داشبورد مدیریت
 
 برای بازنشانی:

@@ -513,6 +513,9 @@
   align-items: center;
 }
 .admin-option-value .input { min-height: 34px; font-size: 10.5px; }
+.admin-option-value--no-color {
+  grid-template-columns: minmax(120px, 1.2fr) minmax(100px, 1fr) minmax(90px, 0.7fr) 30px;
+}
 .admin-option-value__remove {
   width: 30px;
   height: 30px;

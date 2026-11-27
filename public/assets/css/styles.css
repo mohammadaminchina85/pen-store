@@ -1495,6 +1495,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .option-swatch:focus-within { outline: 2px solid var(--brass); outline-offset: 2px; }
 .option-swatch--none .option-swatch__text { color: var(--muted); }
+.option-swatch--count { min-width: 76px; justify-content: center; }
+.option-swatch--count .option-swatch__text { align-items: center; }
 .product-specs {
   display: grid;
   grid-template-columns: 1fr 1fr;

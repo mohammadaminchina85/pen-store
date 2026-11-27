@@ -29,6 +29,11 @@ const products = [
   { slug: 'promotional-duo', source: 'Two_promotional_ballpoint_pens_from_the_German_fur_industry.jpg' },
   { slug: 'tesco-promo-pen', source: 'Tesco_Restaurant_Chatham_promotional_ballpoint_pen.jpg' },
   { slug: 'midkent-promo-pen', source: 'Mid-Kent_College_promotional_pen_with_contact_number_01634_402020.jpg' },
+  { slug: 'notebook-hardcover-classic', source: 'Brunnen_Kompagnon.jpg' },
+  { slug: 'notebook-softcover-minimal', source: 'Baron_Fig_2017_Unsplash_.jpg' },
+  { slug: 'notebook-spiral-daily', source: 'Life_Planner_Unsplash_Y-8VPGLW86A_.jpg' },
+  { slug: 'notebook-rhodia-orange', source: 'Rhodia_notebooks.jpg' },
+  { slug: 'notebook-pocket-leather', source: 'Leather_notebook_Unsplash_.jpg' },
 ];
 
 const banners = [
@@ -46,6 +51,7 @@ const categories = [
   { slug: 'classic', source: 'Old_waterman_pen.jpg' },
   { slug: 'colorful', source: 'All_my_fountain_Pens_4474661498_.jpg' },
   { slug: 'promotional', source: 'Two_promotional_ballpoint_pens_from_the_German_fur_industry.jpg' },
+  { slug: 'notebooks', source: 'Notebooks-cambridge_Unsplash_.jpg' },
 ];
 
 const cream = '#f7f3ea';

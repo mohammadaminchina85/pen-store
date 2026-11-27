@@ -70,14 +70,14 @@ CREATE TABLE IF NOT EXISTS product_images (
 );
 
 -- 5) گزینه‌های سفارشی‌سازی محصول ------------------------------
--- هر محصول می‌تواند چند گروه گزینه داشته باشد؛ مثلاً رنگ بدنه یا رنگ جوهر.
+-- هر محصول می‌تواند چند گروه گزینه داشته باشد؛ مثلاً رنگ بدنه، رنگ جوهر یا تعداد برگ.
 CREATE TABLE IF NOT EXISTS product_options (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     product_id  INTEGER NOT NULL,
     name        TEXT    NOT NULL,
     slug        TEXT    NOT NULL,
     kind        TEXT    NOT NULL
-                CHECK (kind IN ('body_color', 'ink_color')),
+                CHECK (kind IN ('body_color', 'ink_color', 'page_count')),
     is_required INTEGER NOT NULL DEFAULT 1 CHECK (is_required IN (0, 1)),
     sort_order  INTEGER NOT NULL DEFAULT 0,
     UNIQUE (product_id, slug),

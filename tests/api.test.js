@@ -125,7 +125,7 @@ test('۴. هدرهای امنیتی Helmet اعمال می‌شوند', async ()
 test('۵. فهرست محصولات با صفحه‌بندی', async () => {
   const res = await request(app).get('/api/products');
   const data = ok(res);
-  assert.equal(data.pagination.total, 20);
+  assert.equal(data.pagination.total, 25);
   assert.equal(data.items.length, 12);
   assert.equal(data.pagination.page, 1);
   assert.ok(data.pagination.totalPages >= 2);
@@ -171,7 +171,7 @@ test('۹. محصول ناموجود در پایگاه داده 404 می‌دهد
 test('۱۰. داده‌های صفحه اصلی (دسته‌ها و محصولات منتخب)', async () => {
   const res = await request(app).get('/api/products/home');
   const data = ok(res);
-  assert.equal(data.categories.length, 5);
+  assert.equal(data.categories.length, 6);
   assert.ok(data.featured.length > 0);
   assert.ok(data.newest.length > 0);
   assert.ok(data.popular.length > 0);
@@ -288,7 +288,7 @@ test('۲۱. کاربر مهمان به پنل مدیریت دسترسی ندار
 test('۲۲. مدیر به داشبورد و آمار دسترسی دارد', async () => {
   const res = await admin.get('/api/admin/dashboard');
   const data = ok(res);
-  assert.equal(data.stats.products, 20);
+  assert.equal(data.stats.products, 25);
   assert.equal(data.stats.revenue, 0);
   assert.ok(Array.isArray(data.latestOrders));
   assert.ok(Array.isArray(data.topProducts));
@@ -736,7 +736,7 @@ test('۵۰. سبد خرید کاربر مهمان پس از ورود حفظ می
 });
 
 /* ------------------------------------------------------------
-   سفارشی‌سازی محصول: رنگ بدنه و رنگ جوهر
+   سفارشی‌سازی محصول: رنگ بدنه، رنگ جوهر و تعداد برگ
    ------------------------------------------------------------ */
 test('۵۱. جزئیات محصول گزینه‌های رنگ را برمی‌گرداند', async () => {
   const res = await request(app).get('/api/products/waterman-preface-black');
@@ -956,5 +956,53 @@ test('۵۶. Snapshot گزینه‌های سفارش پس از تغییر محص�
   assert.ok(navyItem, 'گزینه‌های تاریخی سفارش باید حفظ شوند.');
   assert.equal(navyItem.options.length, 2);
   assert.equal(navyItem.options[0].value_label, 'سرمه‌ای-طلایی');
+});
+
+test('۵۷. دفتر یادداشت گزینه تعداد برگ ۴۰ تا ۱۰۰ دارد', async () => {
+  const res = await request(app).get('/api/products/notebook-hardcover-classic');
+  const product = ok(res).product;
+  const pageOption = product.options.find((option) => option.kind === 'page_count');
+  assert.ok(pageOption, 'گروه گزینه تعداد برگ باید وجود داشته باشد.');
+  assert.equal(pageOption.name, 'تعداد برگ');
+  assert.equal(pageOption.is_required, 1);
+  assert.deepEqual(
+    pageOption.values.map((value) => value.label),
+    ['۴۰ برگ', '۶۰ برگ', '۸۰ برگ', '۱۰۰ برگ']
+  );
+  assert.deepEqual(
+    pageOption.values.map((value) => value.value),
+    ['40', '60', '80', '100']
+  );
+  assert.equal(pageOption.values[3].price_delta, 120000);
+});
+
+test('۵۸. انتخاب تعداد برگ در قیمت و واریانت سبد اعمال می‌شود', async () => {
+  const product = ok(await request(app).get('/api/products/notebook-hardcover-classic')).product;
+  const pageOption = product.options.find((option) => option.kind === 'page_count');
+  const sixty = pageOption.values.find((value) => value.value === '60');
+  const hundred = pageOption.values.find((value) => value.value === '100');
+
+  const first = await guest.post('/api/cart/items').send({
+    productId: product.id,
+    quantity: 1,
+    optionValueIds: [sixty.id],
+  });
+  let cart = ok(first, 201).cart;
+  assert.equal(cart.items.length, 1);
+  assert.equal(cart.items[0].unit_price, product.price + 45000);
+  assert.match(cart.items[0].options_text, /۶۰ برگ/);
+  const sixtyVariant = cart.items[0].variant_key;
+
+  const second = await guest.post('/api/cart/items').send({
+    productId: product.id,
+    quantity: 1,
+    optionValueIds: [hundred.id],
+  });
+  cart = ok(second, 201).cart;
+  assert.equal(cart.items.length, 2);
+  const hundredItem = cart.items.find((item) => item.options_text.includes('۱۰۰ برگ'));
+  assert.ok(hundredItem);
+  assert.equal(hundredItem.unit_price, product.price + 120000);
+  assert.notEqual(hundredItem.variant_key, sixtyVariant);
 });
 

@@ -28,6 +28,11 @@ const categories = [
     slug: 'promotional',
     description: 'خودکارهای اقتصادی و مناسب چاپ لوگو برای هدیه سازمانی، نمایشگاه و رویدادها.',
   },
+  {
+    name: 'دفتر و دفترچه',
+    slug: 'notebooks',
+    description: 'دفترهای یادداشت، دفترچه جیبی و دفتر طراحی با کاغذ مرغوب و انتخاب تعداد برگ.',
+  },
 ];
 
 const products = [
@@ -493,6 +498,156 @@ const products = [
       },
     ],
   },
+  {
+    slug: 'notebook-hardcover-classic',
+    name: 'دفتر یادداشت جلد سخت کلاسیک',
+    category: 'notebooks',
+    price: 285000,
+    stock: 42,
+    image: '/assets/images/products/notebook-hardcover-classic.webp',
+    brand: 'برونن',
+    material: 'جلد سخت با روکش چرمی',
+    inkColor: null,
+    tipSize: null,
+    warranty: 0,
+    featured: true,
+    sold: 73,
+    description:
+      'دفتر یادداشت با جلد سخت و روکش چرمی، صحافی دوخته و کاغذ کرم ۸۰ گرمی. برای یادداشت‌های روزانه، جلسه و هدیه مناسب است و در چهار حجم ۴۰، ۶۰، ۸۰ و ۱۰۰ برگ عرضه می‌شود.',
+    options: [
+      {
+        name: 'تعداد برگ',
+        slug: 'page-count',
+        kind: 'page_count',
+        values: [
+          { label: '۴۰ برگ', value: '40', delta: 0 },
+          { label: '۶۰ برگ', value: '60', delta: 45000 },
+          { label: '۸۰ برگ', value: '80', delta: 85000 },
+          { label: '۱۰۰ برگ', value: '100', delta: 120000 },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'notebook-softcover-minimal',
+    name: 'دفتر یادداشت سافت‌کاور مینیمال',
+    category: 'notebooks',
+    price: 185000,
+    stock: 68,
+    image: '/assets/images/products/notebook-softcover-minimal.webp',
+    brand: 'بارون فیگ',
+    material: 'جلد مقوایی نرم',
+    inkColor: null,
+    tipSize: null,
+    warranty: 0,
+    featured: false,
+    sold: 96,
+    description:
+      'دفتر سافت‌کاور با طراحی مینیمال و کاغذ سفید خط‌دار. سبک و انعطاف‌پذیر است و در کیف و کوله جای کمی می‌گیرد. تعداد برگ را می‌توانید هنگام خرید انتخاب کنید.',
+    options: [
+      {
+        name: 'تعداد برگ',
+        slug: 'page-count',
+        kind: 'page_count',
+        values: [
+          { label: '۴۰ برگ', value: '40', delta: 0 },
+          { label: '۶۰ برگ', value: '60', delta: 30000 },
+          { label: '۸۰ برگ', value: '80', delta: 55000 },
+          { label: '۱۰۰ برگ', value: '100', delta: 80000 },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'notebook-spiral-daily',
+    name: 'دفتر یادداشت فنری روزانه',
+    category: 'notebooks',
+    price: 145000,
+    stock: 85,
+    image: '/assets/images/products/notebook-spiral-daily.webp',
+    brand: 'پن استور',
+    material: 'جلد پلاستیکی و فنر فلزی',
+    inkColor: null,
+    tipSize: null,
+    warranty: 0,
+    featured: false,
+    sold: 120,
+    description:
+      'دفتر فنری با باز شدن کامل و نوشتن راحت روی هر صفحه. کاغذ سفید ۷۰ گرمی و جلد پلاستیکی مقاوم دارد و برای دانشگاه، محل کار و برنامه‌ریزی روزانه مناسب است.',
+    options: [
+      {
+        name: 'تعداد برگ',
+        slug: 'page-count',
+        kind: 'page_count',
+        values: [
+          { label: '۴۰ برگ', value: '40', delta: 0 },
+          { label: '۶۰ برگ', value: '60', delta: 25000 },
+          { label: '۸۰ برگ', value: '80', delta: 45000 },
+          { label: '۱۰۰ برگ', value: '100', delta: 65000 },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'notebook-rhodia-orange',
+    name: 'دفتر یادداشت رودیا نارنجی',
+    category: 'notebooks',
+    price: 240000,
+    stock: 37,
+    image: '/assets/images/products/notebook-rhodia-orange.webp',
+    brand: 'رودیا',
+    material: 'جلد ضدآب و کاغذ گراف',
+    inkColor: null,
+    tipSize: null,
+    warranty: 0,
+    featured: false,
+    sold: 54,
+    description:
+      'دفتر یادداشت رودیا با جلد نارنجی ضدآب، صحافی فنری و کاغذ گراف ۵ میلی‌متری. انتخاب مناسبی برای مهندسی، طراحی و یادداشت‌های فنی است.',
+    options: [
+      {
+        name: 'تعداد برگ',
+        slug: 'page-count',
+        kind: 'page_count',
+        values: [
+          { label: '۴۰ برگ', value: '40', delta: 0 },
+          { label: '۶۰ برگ', value: '60', delta: 35000 },
+          { label: '۸۰ برگ', value: '80', delta: 65000 },
+          { label: '۱۰۰ برگ', value: '100', delta: 95000 },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'notebook-pocket-leather',
+    name: 'دفترچه جیبی چرمی',
+    category: 'notebooks',
+    price: 165000,
+    stock: 52,
+    image: '/assets/images/products/notebook-pocket-leather.webp',
+    brand: 'پن استور',
+    material: 'جلد چرم طبیعی',
+    inkColor: null,
+    tipSize: null,
+    warranty: 0,
+    featured: false,
+    sold: 88,
+    description:
+      'دفترچه جیبی با جلد چرم طبیعی و بند نگه‌دارنده. برای یادداشت‌های سریع، شماره‌ها و لیست کارهای روزانه طراحی شده و در جیب یا کیف جای می‌گیرد.',
+    options: [
+      {
+        name: 'تعداد برگ',
+        slug: 'page-count',
+        kind: 'page_count',
+        values: [
+          { label: '۴۰ برگ', value: '40', delta: 0 },
+          { label: '۶۰ برگ', value: '60', delta: 25000 },
+          { label: '۸۰ برگ', value: '80', delta: 45000 },
+          { label: '۱۰۰ برگ', value: '100', delta: 65000 },
+        ],
+      },
+    ],
+  },
 ];
 
 function isoDaysAgo(days) {
@@ -650,6 +805,11 @@ function seedDatabase(db, options = {}) {
           items: [
             { slug: 'jinhao-159', qty: 1, options: [{ kind: 'ink_color', value: 'blue' }] },
             { slug: 'colorful-daily-pens', qty: 2 },
+            {
+              slug: 'notebook-hardcover-classic',
+              qty: 1,
+              options: [{ kind: 'page_count', value: '80' }],
+            },
           ],
           note: 'تحویل به مشتری در تهران',
         },
